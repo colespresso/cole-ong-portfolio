@@ -211,6 +211,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 
 .chrome-star {
+  --chrome-silver: linear-gradient(155deg, #fff 6%, #8993a3 27%, #f9fcff 44%, #525e70 51%, #c6cdd8 67%, #fefeff 79%, #677282 97%);
   position: absolute;
   z-index: 1;
   left: var(--x);
@@ -226,7 +227,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   width: 100%;
   height: 100%;
   clip-path: polygon(50% 0%, 63% 32%, 98% 36%, 72% 60%, 80% 96%, 50% 77%, 20% 96%, 28% 60%, 2% 36%, 37% 32%);
-  background: linear-gradient(155deg, #fff 6%, #8993a3 27%, #f9fcff 44%, #525e70 51%, #c6cdd8 67%, #fefeff 79%, #677282 97%);
+  background: var(--chrome-silver);
   transition: scale 220ms ease-out, filter 220ms ease-out;
 }
 .chrome-star:hover::before {
@@ -274,4 +275,66 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 @keyframes brand-loop {
   to { transform: translateX(-50%); }
+}
+
+.chrome-logo {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  aspect-ratio: auto;
+  font: 900 clamp(12px, 1.65vw, 23px)/1 Archivo, Arial, sans-serif;
+  letter-spacing: -.055em;
+}
+.chrome-logo::before { content: none; }
+.chrome-logo > span {
+  display: grid;
+  place-items: center;
+  transition: scale 220ms ease-out, filter 220ms ease-out;
+}
+.chrome-logo:hover > span { scale: 1.55; filter: brightness(1.2); }
+.chrome-logo-vaseline { rotate: -10deg; }
+.chrome-logo-vaseline > span {
+  padding: .48em .51em;
+  border: 2px solid #929cab;
+  border-radius: 46% / 33%;
+  background: var(--chrome-silver);
+  color: #222c3b;
+  text-shadow: 0 1px #ffffffbc;
+}
+.chrome-logo-garnier { font-size: clamp(25px, 4vw, 57px); }
+.chrome-logo-garnier > span {
+  width: 1.39em;
+  aspect-ratio: 1;
+  border: 1px solid #a7b1bf;
+  border-radius: 50%;
+  background: var(--chrome-silver);
+  color: #263040;
+  text-shadow: 0 1px #ffffffbc;
+}
+.chrome-logo-transitions {
+  left: auto;
+  right: 0;
+  font-size: clamp(11px, 1.38vw, 20px);
+  rotate: -12deg;
+}
+.chrome-logo-transitions > span {
+  display: block;
+  background: var(--chrome-silver);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .35px #536073;
+}
+.chrome-logo-transitions i { position: relative; font-style: normal; }
+.chrome-logo-transitions i::after {
+  content: "";
+  position: absolute;
+  width: .11em;
+  height: 1.22em;
+  left: 49%;
+  top: -.07em;
+  background: var(--chrome-silver);
+  transform: rotate(31deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chrome-logo > span { transition: none; }
 }
