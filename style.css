@@ -181,3 +181,24 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
     transform: none;
   }
 }
+
+.hero-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: end center;
+  aspect-ratio: 1.08;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 58% 62%, #e4f1ac 0%, transparent 67%);
+}
+.hero-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+@media (max-width: 760px) {
+  .hero-portrait { aspect-ratio: 1.2; margin-bottom: 0; }
+}
