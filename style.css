@@ -53,16 +53,16 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 @media(max-width:760px){.internship{grid-template-columns:1fr}.internship .cover{min-height:0;aspect-ratio:1.7;border-right:0;border-bottom:var(--line)}.work-intro{padding-top:32px}}
 
 /* Portfolio refresh */
-:root{--paper:#fffaf8;--ink:#26191f;--blue:#8b2449;--pink:#ff6488;--green:#9fed72;--line:1px solid #ebd9df}
+:root{--paper:#fffaf8;--ink:#242833;--cloud:#edf0f4;--blue:#8b2449;--pink:#ff6488;--green:#9fed72;--line:1px solid #ebd9df}
 .top{height:76px}
 .wordmark{letter-spacing:-.09em}
 .button{border:1px solid #d9bdca;padding:12px 20px}
 .solid{background:var(--ink);border-color:var(--ink)}
-.hero{background:var(--ink);color:white;border:0;border-radius:28px;margin-top:24px;padding:clamp(24px,5vw,68px);gap:clamp(20px,4vw,60px);align-items:center}
+.hero{background:var(--cloud);color:var(--ink);border:0;border-radius:28px;margin-top:24px;padding:clamp(24px,5vw,68px);gap:clamp(20px,4vw,60px);align-items:center}
 .hero-copy{padding:0}
 .hero h1{font-size:clamp(5rem,11.2vw,10rem);margin:26px 0 22px}
 .hero h1 em{color:#ffa9c8}
-.hero .spark{color:var(--green)}
+.hero .spark{color:#3e6a28}
 .hero .solid{background:var(--green);color:var(--ink);border-color:var(--green)}
 .hero .solid:hover{background:white}
 .hero-art{min-height:0;aspect-ratio:1.08;border:0;border-radius:22px;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
@@ -79,7 +79,9 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .project-body{padding:clamp(18px,3vw,32px)}
 .case-link{border:0;padding:0;color:#8b2449}
 .about{background:#e4f1ac;border-radius:22px;border:0}
-.contact{background:#26191f;border-radius:22px;border:0}
+.contact{background:var(--cloud);color:var(--ink);border-radius:22px;border:0}
+.contact h2{color:var(--ink)}
+.contact .button:not(.solid){border-color:#959ca8}
 .tags li{border-color:#7c8951}
 .work-intro{padding:clamp(36px,6vw,76px) 0 24px;border:0}
 .work-intro .eyebrow{color:#8b2449}
@@ -123,5 +125,5 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 .valora, .hero-image-sun { --campaign-tone: #9fed72; }
 .garnier, .hero-image-glow { --campaign-tone: #ff6488; }
-.hero h1 em { color: #ff6488; }
-.hero .button:focus-visible, .contact .button:focus-visible { outline-color: #9fed72; }
+.hero h1 em { color: #c62e58; }
+.hero .button:focus-visible, .contact .button:focus-visible { outline-color: #a2214a; }
