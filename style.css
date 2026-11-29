@@ -128,7 +128,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 .valora, .hero-image-sun { --campaign-tone: #9fed72; }
 .garnier, .hero-image-glow { --campaign-tone: #ff6488; }
-.hero h1 em { color:var(--pink); }
+.hero-name > em { color: var(--ink); }
 .hero .button:focus-visible, .contact .button:focus-visible { outline-color: #a2214a; }
 
 .hero-name {
@@ -153,7 +153,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   .hero-name:hover > span { transform: translateX(4px) rotate(-2deg); }
   .hero-name:hover > em { transform: translateX(7px) rotate(2deg); }
 }
-.hero-name:hover > em, .hero-name:focus-visible > em { color:var(--pink); }
+.hero-name > span { color: var(--pink); }
 @media (prefers-reduced-motion: reduce) {
   .hero-name > span, .hero-name > em { transition: none; }
 }
