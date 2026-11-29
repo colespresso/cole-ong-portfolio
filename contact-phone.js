@@ -6,7 +6,6 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const angle = -Math.PI / 10;
 
 if (context) {
-  stage.hidden = false;
   let width, height, homeX, homeY, x, y;
   let velocityX = 0, velocityY = 0, frame = 0, lastTime = 0;
   let drag = null;
@@ -119,6 +118,12 @@ if (context) {
     release();
   });
 
-  new ResizeObserver(measure).observe(stage);
   measure();
+  stage.dataset.ready = 'true';
+  handset.disabled = false;
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measure).observe(stage);
+  } else {
+    window.addEventListener('resize', measure);
+  }
 }

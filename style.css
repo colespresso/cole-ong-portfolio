@@ -516,3 +516,20 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   .contact-with-phone { grid-template-columns: minmax(0, 1fr); }
   .phone-stage { height: 175px; margin-top: 12px; }
 }
+
+.phone-handset {
+  left: 59%;
+  top: 47%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+.phone-stage:not([data-ready])::before {
+  content: "";
+  position: absolute;
+  top: calc(47% - 18px);
+  left: calc(59% + 38px);
+  right: 0;
+  height: 17px;
+  background: radial-gradient(ellipse at center, transparent 42%, #566479 47%, #f4f7fb 56%, #7d8a9c 65%, transparent 71%) left center / 15px 17px repeat-x;
+}
+.phone-stage:not([data-ready]) .phone-hint { visibility: hidden; }
+.phone-stage[data-ready] .phone-handset { left: 0; top: 0; }
