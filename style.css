@@ -127,3 +127,30 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .garnier, .hero-image-glow { --campaign-tone: #ff6488; }
 .hero h1 em { color: #c62e58; }
 .hero .button:focus-visible, .contact .button:focus-visible { outline-color: #a2214a; }
+
+.hero-name {
+  display: inline-block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hero-name > span, .hero-name > em {
+  display: block;
+  width: fit-content;
+  transition: transform 200ms ease, color 200ms ease;
+}
+.hero-name:focus-visible { outline-offset: 8px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-name:hover > span { transform: translateX(4px) rotate(-2deg); }
+  .hero-name:hover > em { transform: translateX(7px) rotate(2deg); }
+}
+.hero-name:hover > em, .hero-name:focus-visible > em { color: #8b2449; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-name > span, .hero-name > em { transition: none; }
+}
