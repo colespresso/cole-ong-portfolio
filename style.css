@@ -383,3 +383,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   rotate: -34deg;
 }
 .garnier-letter { position: relative; font-weight: inherit; }
+
+.about + .work {
+  padding-top: clamp(12px, 1.5vw, 24px);
+}
