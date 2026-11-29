@@ -244,3 +244,34 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -9px; }
 }
+
+.brand-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 42px);
+}
+.brand-label { padding-inline: clamp(0px, 2vw, 24px); }
+.brand-window { overflow: hidden; }
+.brand-track { display: flex; width: 200%; }
+.brand-set {
+  display: flex;
+  flex: 0 0 50%;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-track { animation: brand-loop 16s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-track { width: 100%; }
+  .brand-set { flex-basis: 100%; flex-wrap: wrap; }
+  .brand-set[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 560px) {
+  .brand-strip { grid-template-columns: minmax(0, 1fr); }
+}
+@keyframes brand-loop {
+  to { transform: translateX(-50%); }
+}
