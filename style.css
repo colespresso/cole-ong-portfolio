@@ -454,3 +454,22 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   .wordmark-lets, .wordmark-cocreate { display: block; }
 }
 
+
+.contact-rotary {
+  --contact-inset: clamp(25px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  overflow: hidden;
+}
+.contact-phone-photo {
+  display: block;
+  width: calc(100% + var(--contact-inset));
+  max-width: none;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .contact-rotary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .contact-phone-photo { width: min(calc(100% + var(--contact-inset)), 420px); justify-self: end; margin-right: calc(-1 * var(--contact-inset)); }
+}
