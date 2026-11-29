@@ -51,3 +51,54 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .internship ul{padding-left:1.2rem;margin:0}
 .internship li+li{margin-top:8px}
 @media(max-width:760px){.internship{grid-template-columns:1fr}.internship .cover{min-height:0;aspect-ratio:1.7;border-right:0;border-bottom:var(--line)}.work-intro{padding-top:32px}}
+
+/* Portfolio refresh */
+:root{--paper:#f4f2ff;--ink:#15122b;--blue:#4226d6;--pink:#ff56aa;--green:#e1ff68;--line:1px solid #ded9ef}
+.top{height:76px}
+.wordmark{letter-spacing:-.09em}
+.button{border:1px solid #c7c1df;padding:12px 20px}
+.solid{background:var(--ink);border-color:var(--ink)}
+.hero{background:var(--ink);color:white;border:0;border-radius:28px;margin-top:24px;padding:clamp(24px,5vw,68px);gap:clamp(20px,4vw,60px);align-items:center}
+.hero-copy{padding:0}
+.hero h1{font-size:clamp(5rem,11.2vw,10rem);margin:26px 0 22px}
+.hero h1 em{color:#ff73b8}
+.hero .spark{color:var(--green)}
+.hero .solid{background:var(--green);color:var(--ink);border-color:var(--green)}
+.hero .solid:hover{background:white}
+.hero-art{min-height:0;aspect-ratio:1.08;border:0;border-radius:22px;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+.hero-image{background-image:url('campaigns.webp');background-size:200% auto;background-repeat:no-repeat;border-radius:18px}
+.hero-image-sun{background-color:#443ded;background-position:left center}
+.hero-image-glow{background-color:#f981c4;background-position:right center;transform:translateY(14px)}
+.brand-strip{background:#e8e2ff;border:0;border-radius:15px;margin-top:16px}
+.brand-strip span{color:#453d69}
+.work{padding:clamp(48px,7vw,92px) 0}
+.project{background:white;border:1px solid #ded9ef;border-radius:20px;overflow:hidden;box-shadow:0 10px 32px #23154b0a;transition:transform .2s,box-shadow .2s}
+.project:hover,.project:focus-within{transform:translateY(-4px);box-shadow:0 15px 32px #23154b15}
+.cover span{border:0;border-radius:8px;background:#fff}
+.cover small{border-radius:6px}
+.project-body{padding:clamp(18px,3vw,32px)}
+.case-link{border:0;padding:0;color:#4226bd}
+.about{background:#e7deff;border-radius:22px;border:0}
+.contact{background:#26115c;border-radius:22px;border:0}
+.tags li{border-color:#8976b9}
+.work-intro{padding:clamp(36px,6vw,76px) 0 24px;border:0}
+.work-intro .eyebrow{color:#553ac1}
+.work-intro h1{margin-bottom:18px}
+.work-intro .intro{max-width:680px;margin:0}
+.internship-nav{position:sticky;z-index:2;top:0;gap:6px;padding:10px 0;background:var(--paper);border-bottom:1px solid #ded9ef}
+.internship-nav a{font-size:.9rem;padding:8px 12px;border-radius:40px}
+.internship-nav a:hover,.internship-nav a[aria-current]{background:#e1d8ff;color:#351a9c;text-decoration:none}
+.case-study{background:white;border:1px solid #ded9ef;border-radius:24px;overflow:hidden;scroll-margin-top:65px}
+.case-header{display:grid;grid-template-columns:1.15fr 1fr;background:#e8e2ff}
+.case-heading,.case-content{padding:clamp(24px,4vw,48px)}
+.case-heading h2{font-size:clamp(2.4rem,5vw,4.6rem);margin:0 0 12px}
+.case-heading p:last-child{max-width:520px;margin:0;font-size:1.08rem}
+.case-heading .internship-role{font-weight:700}
+.case-header .cover{aspect-ratio:auto;min-height:250px;border:0}
+.case-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,64px)}
+.case-content h3{font-size:1.5rem;letter-spacing:-.04em}
+.case-content p:last-child{margin-bottom:0}
+.case-content details{grid-column:1/-1;background:#f4f2ff;border:0;border-radius:12px;padding:14px 18px}
+.case-content details p{margin-top:10px}
+@media(max-width:760px){.hero{margin-top:15px;gap:24px}.hero-art{aspect-ratio:1.65;margin-bottom:10px}.hero h1{font-size:clamp(4.5rem,17vw,7rem)}.case-header,.case-content{grid-template-columns:1fr}.case-header .cover{min-height:210px}.case-study{scroll-margin-top:100px}.internship-nav a{font-size:.81rem;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.project{transition:none}.project:hover,.project:focus-within{transform:none}}
