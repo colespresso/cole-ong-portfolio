@@ -392,3 +392,37 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 
 .project-garnier .case-link { text-decoration-color: currentColor; }
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 26px clamp(14px, 4vw, 28px) 0;
+    text-align: center;
+  }
+  .hero h1 {
+    margin: 0 0 17px;
+    font-size: clamp(3.25rem, 15.5vw, 7rem);
+    line-height: .82;
+  }
+  .hero-name { text-align: center; }
+  .hero-name > span, .hero-name > em { margin-inline: auto; }
+  .hero .intro {
+    margin: 0 auto 16px;
+    font-size: clamp(.95rem, 4vw, 1.25rem);
+    line-height: 1.45;
+  }
+  .hero-copy > .button {
+    min-height: 44px;
+    padding-inline: 16px;
+  }
+  .hero-portrait {
+    width: min(100%, 420px);
+    justify-self: center;
+    aspect-ratio: 1.12;
+  }
+  .hero-portrait .chrome-star { left: clamp(5%, var(--x), 87%); }
+  .hero-portrait .chrome-logo-vaseline { left: 2%; }
+  .hero-portrait .chrome-logo-garnier { left: auto; right: 6%; }
+  .hero-portrait .chrome-logo-transitions { left: auto; right: 2%; }
+}
