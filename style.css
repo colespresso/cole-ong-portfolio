@@ -307,7 +307,13 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   aspect-ratio: 1;
   border: 1px solid #a7b1bf;
   border-radius: 50%;
-  background: var(--chrome-silver);
+  /* Embossed leaf midrib and branching veins over the shared chrome finish. */
+  background:
+    linear-gradient(114deg, transparent 48%, #33465f55 49%, #ffffffc9 50%, transparent 52%),
+    repeating-linear-gradient(54deg, transparent 0 14%, #354a6360 14.5%, #ffffffb8 15.5%, transparent 17%) left / 50% 100% no-repeat,
+    repeating-linear-gradient(-14deg, transparent 0 14%, #354a6355 14.5%, #ffffffb8 15.5%, transparent 17%) right / 50% 100% no-repeat,
+    radial-gradient(ellipse at 34% 23%, #ffffff70, transparent 55%),
+    var(--chrome-silver);
   color: #263040;
   text-shadow: 0 1px #ffffffbc;
 }
