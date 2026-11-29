@@ -209,3 +209,38 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   .hero-copy { padding-bottom: 0; }
   .hero-portrait { min-height: 0; aspect-ratio: 1.03; }
 }
+
+.chrome-star {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(20px, var(--size), 72px);
+  aspect-ratio: 1;
+  rotate: var(--tilt);
+  filter: drop-shadow(1px 3px 4px #24283360);
+}
+.chrome-star::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 63% 32%, 98% 36%, 72% 60%, 80% 96%, 50% 77%, 20% 96%, 28% 60%, 2% 36%, 37% 32%);
+  background: linear-gradient(155deg, #fff 6%, #8993a3 27%, #f9fcff 44%, #525e70 51%, #c6cdd8 67%, #fefeff 79%, #677282 97%);
+  transition: scale 220ms ease-out, filter 220ms ease-out;
+}
+.chrome-star:hover::before {
+  scale: 1.55;
+  filter: brightness(1.2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chrome-star { animation: star-float 4.5s ease-in-out var(--delay) infinite; }
+  .chrome-star:hover { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chrome-star::before { transition: none; }
+}
+@keyframes star-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
