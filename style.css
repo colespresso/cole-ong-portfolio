@@ -463,13 +463,30 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   align-items: center;
   overflow: hidden;
 }
+.contact-phone-art {
+  width: calc(100% + var(--contact-inset));
+}
 .contact-phone-photo {
   display: block;
-  width: calc(100% + var(--contact-inset));
-  max-width: none;
+  width: 100%;
   height: auto;
 }
 @media (max-width: 760px) {
   .contact-rotary { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .contact-phone-photo { width: min(calc(100% + var(--contact-inset)), 420px); justify-self: end; margin-right: calc(-1 * var(--contact-inset)); }
+  .contact-phone-art { width: min(calc(100% + var(--contact-inset)), 420px); justify-self: end; margin-right: calc(-1 * var(--contact-inset)); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-phone-art:hover .contact-phone-photo {
+    animation: rotary-ring 420ms linear infinite;
+  }
+}
+@keyframes rotary-ring {
+  0%, 100% { transform: translateY(0); }
+  13% { transform: translateY(-6px); }
+  27% { transform: translateY(4px); }
+  41% { transform: translateY(-4px); }
+  53% { transform: translateY(5px); }
+  69% { transform: translateY(-7px); }
+  84% { transform: translateY(2px); }
 }
