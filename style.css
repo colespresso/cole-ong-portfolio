@@ -182,14 +182,20 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   }
 }
 
+.hero {
+  --hero-inset: clamp(24px,5vw,68px);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.hero-copy { padding-bottom: var(--hero-inset); }
 .hero-portrait {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: end center;
-  aspect-ratio: 1.08;
-  position: relative;
-  isolation: isolate;
-  background: radial-gradient(ellipse at 58% 62%, #e4f1ac 0%, transparent 67%);
+  display: block;
+  align-self: stretch;
+  aspect-ratio: auto;
+  min-height: clamp(360px, 41vw, 585px);
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
 }
 .hero-portrait img {
   position: absolute;
@@ -200,5 +206,6 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   object-position: center bottom;
 }
 @media (max-width: 760px) {
-  .hero-portrait { aspect-ratio: 1.2; margin-bottom: 0; }
+  .hero-copy { padding-bottom: 0; }
+  .hero-portrait { min-height: 0; aspect-ratio: 1.03; }
 }
