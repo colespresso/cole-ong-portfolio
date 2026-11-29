@@ -154,3 +154,30 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 @media (prefers-reduced-motion: reduce) {
   .hero-name > span, .hero-name > em { transition: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name > span, .hero-name > em {
+    transform-origin: 50% 85%;
+    animation: hero-name-roll 850ms cubic-bezier(.19, .72, .23, 1) backwards;
+  }
+  .hero-name > em {
+    animation-delay: 140ms;
+  }
+}
+
+@keyframes hero-name-roll {
+  0% {
+    opacity: 0;
+    transform: translate(-.25em, .46em) perspective(650px) rotateX(-72deg) rotate(-10deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(.04em, -.09em) perspective(650px) rotateX(16deg) rotate(4deg);
+  }
+  78% {
+    transform: translate(-.015em, .028em) perspective(650px) rotateX(-5deg) rotate(-1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
