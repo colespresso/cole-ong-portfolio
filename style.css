@@ -107,13 +107,16 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 
 /* Campaign colours from the portfolio palette. */
 .project-valora, #vaseline-sun-uv-sport { --campaign: #9fed72; --campaign-soft: #e4f1ac; --campaign-ink: #344323; }
-.project-garnier, #kglow-campaign { --campaign: #ff6488; --campaign-soft: #ffa9c8; --campaign-ink: var(--pink); }
+.project-garnier, #kglow-campaign { --campaign: #ff6488; --campaign-soft: #ffa9c8; --campaign-ink: #000; }
 .project-valora .project-body, .project-garnier .project-body,
 #vaseline-sun-uv-sport .case-header, #kglow-campaign .case-header { background: var(--campaign-soft); }
 .project-valora .label, .project-garnier .label,
 .project-valora .case-link, .project-garnier .case-link,
 #vaseline-sun-uv-sport .label, #kglow-campaign .label { color: var(--campaign-ink); }
-.project-valora .cover span, .project-garnier .cover span { background: var(--campaign); }
+.project-valora .cover span, .project-garnier .cover span {
+  background: #fff;
+  color: #000;
+}
 #vaseline-sun-uv-sport details { background: #f0f8d2; }
 #kglow-campaign details { background: #ffe9f1; }
 .internship-nav a[href="#vaseline-sun-uv-sport"]:is(:hover, [aria-current]) { background: #9fed72; }
@@ -387,3 +390,5 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .about + .work {
   padding-top: clamp(12px, 1.5vw, 24px);
 }
+
+.project-garnier .case-link { text-decoration-color: currentColor; }
