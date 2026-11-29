@@ -307,13 +307,9 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   aspect-ratio: 1;
   border: 1px solid #a7b1bf;
   border-radius: 50%;
-  /* Embossed leaf midrib and branching veins over the shared chrome finish. */
-  background:
-    linear-gradient(114deg, transparent 48%, #33465f55 49%, #ffffffc9 50%, transparent 52%),
-    repeating-linear-gradient(54deg, transparent 0 14%, #354a6360 14.5%, #ffffffb8 15.5%, transparent 17%) left / 50% 100% no-repeat,
-    repeating-linear-gradient(-14deg, transparent 0 14%, #354a6355 14.5%, #ffffffb8 15.5%, transparent 17%) right / 50% 100% no-repeat,
-    radial-gradient(ellipse at 34% 23%, #ffffff70, transparent 55%),
-    var(--chrome-silver);
+  position: relative;
+  overflow: hidden;
+  background: var(--chrome-silver);
   color: #263040;
   text-shadow: 0 1px #ffffffbc;
 }
@@ -344,3 +340,45 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 @media (prefers-reduced-motion: reduce) {
   .chrome-logo > span { transition: none; }
 }
+
+.chrome-logo-garnier .garnier-veins {
+  position: absolute;
+  inset: 0;
+  rotate: 20deg;
+  opacity: .55;
+  pointer-events: none;
+}
+.garnier-veins::before,
+.garnier-veins > i::before,
+.garnier-veins > i::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(#596c86, #f8fcff);
+}
+.garnier-veins::before {
+  width: 2%;
+  height: 110%;
+  left: 49%;
+  top: -5%;
+  background: linear-gradient(90deg, #596c86, #f8fcff);
+}
+.garnier-veins > i { position: absolute; inset: 0; }
+.garnier-veins > i:nth-child(1) { --join: 35%; --branch: 38%; }
+.garnier-veins > i:nth-child(2) { --join: 58%; --branch: 53%; }
+.garnier-veins > i:nth-child(3) { --join: 81%; --branch: 59%; }
+.garnier-veins > i::before, .garnier-veins > i::after {
+  width: var(--branch);
+  height: 1.45%;
+  top: var(--join);
+}
+.garnier-veins > i::before {
+  right: 50%;
+  transform-origin: right center;
+  rotate: 34deg;
+}
+.garnier-veins > i::after {
+  left: 50%;
+  transform-origin: left center;
+  rotate: -34deg;
+}
+.garnier-letter { position: relative; font-weight: inherit; }
