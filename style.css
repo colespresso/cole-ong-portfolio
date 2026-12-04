@@ -495,7 +495,10 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center;
 }
-.about-strategy h2 { padding-bottom: 0; }
+.about-strategy h2 {
+  font-size: clamp(1.85rem, 3.8vw, 3.5rem);
+  padding-bottom: 0;
+}
 .strategy-trees {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
