@@ -546,8 +546,8 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   width: 100%;
   min-height: 3.5rem;
   padding: .35rem .42rem;
-  font-size: clamp(.85rem, 1.08vw, 1rem);
-  font-weight: 700;
+  font-size: calc(clamp(.85rem, 1.08vw, 1rem) - 1px);
+  font-weight: 400;
   line-height: 1.17;
   overflow-wrap: anywhere;
 }
