@@ -561,14 +561,17 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   padding: clamp(16px, 2vw, 27px);
 }
 .product-meta {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap-reverse;
-  gap: 6px 8px;
+  gap: 8px;
+  min-height: 3rem;
   margin-bottom: 12px;
 }
 .product-meta .label, .product-brand {
+  max-width: 15ch;
+  text-align: right;
+  overflow-wrap: anywhere;
   font: 700 .7rem/1.35 var(--mono);
   margin: 0;
 }
