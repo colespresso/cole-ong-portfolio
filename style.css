@@ -86,7 +86,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .hero-image-glow{background-color:#ffa9c8;background-position:right center;transform:translateY(14px)}
 .brand-strip{background:#ffa9c8;border:0;border-radius:15px;margin-top:16px}
 .brand-strip span{color:#51403f}
-.work{padding:clamp(48px,7vw,92px) 0}
+.work{padding:clamp(48px,7vw,92px) 0 clamp(24px,3.5vw,46px)}
 .project{background:white;border:1px solid #ebd9df;border-radius:20px;overflow:hidden;box-shadow:0 10px 32px #26191f0a;transition:transform .2s,box-shadow .2s}
 .project:hover,.project:focus-within{transform:translateY(-4px);box-shadow:0 15px 32px #26191f15}
 .cover span{border:0;border-radius:8px;background:#fff}
