@@ -530,7 +530,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 4.9rem;
+  min-height: 5.35rem;
   padding-left: var(--branch);
 }
 .strategy-tree li::before, .strategy-tree li::after {
@@ -557,6 +557,6 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 @media (max-width: 580px) {
   .strategy-trees { grid-template-columns: 1fr; gap: 1.1rem; }
   .strategy-tree h3 { min-height: 2.7rem; }
-  .strategy-tree li { min-height: 3.25rem; }
+  .strategy-tree li { min-height: 3.6rem; }
   .strategy-tree li span { min-height: 2.6rem; }
 }
