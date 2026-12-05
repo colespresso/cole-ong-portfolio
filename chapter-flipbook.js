@@ -5,11 +5,26 @@
   const toggle = toolbar.querySelector('.chapter-toggle');
   const controls = toolbar.querySelector('.chapter-controls');
   const status = toolbar.querySelector('.chapter-status');
+  const playback = toolbar.querySelector('.chapter-playback');
   const turns = [...controls.querySelectorAll('[data-page-step]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pageTime = 8000;
+
   let open = false;
+  let playing = !reducedMotion.matches;
+  let onScreen = !('IntersectionObserver' in window);
+  let hovering = false;
+  let heldPointer = null;
   let current = 0;
-  let animation = null;
+  let timer;
+  let transition = null;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!open || !playing || !onScreen || document.hidden || transition ||
+        hovering || heldPointer !== null || grid.contains(document.activeElement)) return;
+    timer = setTimeout(() => turn(1), pageTime);
+  }
 
   function render() {
     toggle.setAttribute('aria-expanded', String(open));
@@ -26,54 +41,61 @@
 
     if (open) {
       status.textContent = `Chapter ${current + 1} of ${pages.length}`;
-      turns.forEach(button => {
-        const destination = current + Number(button.dataset.pageStep);
-        button.setAttribute('aria-disabled', String(destination < 0 || destination >= pages.length));
-      });
+      playback.textContent = playing ? 'Pause autoplay' : 'Play autoplay';
     }
+    schedule();
   }
 
   async function turn(step) {
-    const destination = current + step;
-    if (!open || animation || destination < 0 || destination >= pages.length) return;
-    if (reducedMotion.matches || !pages[current].animate) {
+    if (!open || transition) return;
+    clearTimeout(timer);
+    const destination = (current + step + pages.length) % pages.length;
+    const outgoing = pages[current];
+    const incoming = pages[destination];
+    if (reducedMotion.matches || !outgoing.animate) {
       current = destination;
       render();
       return;
     }
 
-    const options = { duration: 250, easing: 'ease-in-out', fill: 'both' };
-    const outgoing = pages[current].animate([
-      { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
-      { transform: `rotateY(${-step * 88}deg)`, filter: 'brightness(.78)' }
-    ], options);
-    animation = outgoing;
+    incoming.classList.add('chapter-under-page');
+    outgoing.classList.add('chapter-turning-page');
+    const origin = step > 0 ? 'left center' : 'right center';
+    const angle = step > 0 ? -94 : 94;
+    const motion = outgoing.animate([
+      { transformOrigin: origin, transform: 'rotateY(0deg)', filter: 'brightness(1)' },
+      { transformOrigin: origin, transform: `rotateY(${angle * .55}deg)`, filter: 'brightness(.92)', offset: .6 },
+      { transformOrigin: origin, transform: `rotateY(${angle}deg)`, filter: 'brightness(.76)' }
+    ], { duration: 680, easing: 'cubic-bezier(.42, .05, .3, 1)', fill: 'both' });
+    transition = { motion, outgoing, incoming };
     try {
-      await outgoing.finished;
-      if (animation !== outgoing) return;
+      await motion.finished;
+      if (transition?.motion !== motion) return;
       current = destination;
+      finishTurn();
       render();
-      outgoing.cancel();
-
-      const incoming = pages[current].animate([
-        { transform: `rotateY(${step * 88}deg)`, filter: 'brightness(.78)' },
-        { transform: 'rotateY(0deg)', filter: 'brightness(1)' }
-      ], options);
-      animation = incoming;
-      await incoming.finished;
-      if (animation === incoming) {
-        incoming.cancel();
-        animation = null;
-      }
     } catch (error) {
       if (error.name !== 'AbortError') throw error;
     }
   }
 
+  function finishTurn() {
+    if (!transition) return;
+    const { motion, outgoing, incoming } = transition;
+    transition = null;
+    motion.cancel();
+    outgoing.classList.remove('chapter-turning-page');
+    incoming.classList.remove('chapter-under-page');
+  }
+
   toggle.addEventListener('click', () => {
-    animation?.cancel();
-    animation = null;
+    finishTurn();
     open = !open;
+    render();
+  });
+
+  playback.addEventListener('click', () => {
+    playing = !playing;
     render();
   });
 
@@ -86,6 +108,45 @@
     event.preventDefault();
     turn(event.key === 'ArrowRight' ? 1 : -1);
   });
+
+  grid.addEventListener('pointerenter', event => {
+    hovering = event.pointerType === 'mouse';
+    schedule();
+  });
+  grid.addEventListener('pointerleave', () => {
+    hovering = false;
+    schedule();
+  });
+  grid.addEventListener('pointerdown', event => {
+    if (!open) return;
+    heldPointer = event.pointerId;
+    schedule();
+  }, true);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    window.addEventListener(type, event => {
+      if (heldPointer !== event.pointerId) return;
+      heldPointer = null;
+      schedule();
+    }, true);
+  }
+  grid.addEventListener('focusin', schedule);
+  grid.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      playing = false;
+      finishTurn();
+      render();
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    }, { threshold: .15 });
+    observer.observe(grid);
+  }
 
   toolbar.hidden = false;
 })();
