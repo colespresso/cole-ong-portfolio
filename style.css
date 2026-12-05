@@ -583,3 +583,58 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
   .product-grid { grid-template-columns: minmax(0, 1fr); }
   .product-shot { aspect-ratio: 1.45; }
 }
+
+@media (max-width: 760px) {
+  .landing-page .wrap { width: calc(100% - 24px); }
+  .landing-page .top { min-height: 64px; height: auto; gap: 8px; padding-block: 6px; }
+  .landing-page .top nav { justify-content: flex-end; gap: clamp(3px, 1.4vw, 10px); }
+  .landing-page .top nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 7px;
+    font-size: clamp(.75rem, 3.4vw, .9rem);
+    white-space: nowrap;
+  }
+  .landing-page .wordmark { font-size: clamp(1rem, 4.6vw, 1.4rem); }
+  .landing-page .hero { border-radius: 20px; padding-top: 22px; }
+  .landing-page .hero h1 { font-size: clamp(3.25rem, 16vw, 6rem); }
+  .landing-page .hero .intro { font-size: 1rem; }
+  .landing-page .brand-strip { padding: 12px 10px; margin-bottom: 24px; }
+  .landing-page .brand-window { min-width: 0; }
+  .landing-page .about { padding: clamp(16px, 4.5vw, 30px); gap: 20px; }
+  .landing-page .about-strategy h2 { text-wrap: balance; line-height: 1; }
+  .landing-page .strategy-trees { gap: 16px; }
+  .landing-page .strategy-tree { padding-top: 12px; }
+  .landing-page .strategy-tree h3 { margin-bottom: 8px; }
+  .landing-page .strategy-tree li + li { margin-top: 5px; }
+  .landing-page .about + .work { padding-top: 6px; padding-bottom: 24px; }
+  .landing-page .work h2 {
+    font-size: clamp(2rem, 9vw, 3.7rem);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+  }
+  .landing-page .product-grid { gap: 16px; }
+  .landing-page .product-shot { aspect-ratio: auto; height: clamp(185px, 61vw, 280px); }
+  .landing-page .product-grid .project-body { padding: 18px; }
+  .landing-page .product-grid .project h3 { font-size: clamp(1.35rem, 5.5vw, 1.75rem); line-height: 1.13; }
+  .landing-page .product-grid .case-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .landing-page .contact { --contact-inset: clamp(16px, 5vw, 32px); padding: var(--contact-inset); gap: 12px; }
+  .landing-page .contact h2 { font-size: clamp(2.5rem, 11vw, 4rem); margin-bottom: 14px; }
+  .landing-page .contact-links { gap: 8px; }
+  .landing-page .contact-links .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: clamp(9px, 3vw, 16px);
+    font-size: .875rem;
+  }
+  .landing-page .contact .signature { margin-top: 14px; }
+  .landing-page .contact-phone-art { max-width: 330px; }
+}
+@media (max-width: 560px) {
+  .landing-page .brand-label { text-align: center; }
+  .landing-page .brand-set { gap: 8px; }
+  .landing-page .brand-set strong { font-size: clamp(.81rem, 3.6vw, 1rem); }
+}

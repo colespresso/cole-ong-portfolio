@@ -25,7 +25,7 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
       inset: '0 auto auto 0',
       width: `${width}px`,
       height: `${height}px`,
-      touchAction: 'none',
+      touchAction: 'pan-y',
       userSelect: 'none',
       cursor: drag ? 'grabbing' : 'grab'
     });
