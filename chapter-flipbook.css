@@ -1,0 +1,56 @@
+.chapter-view:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.chapter-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.chapter-view .button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.chapter-controls .button {
+  min-width: 44px;
+  padding-inline: .65rem;
+}
+
+.chapter-controls [aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+}
+
+.chapter-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-page .product-grid.is-flipbook {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  perspective: 1400px;
+}
+
+.product-grid.is-flipbook > .project {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+.product-grid.is-flipbook > .project[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.product-grid.is-flipbook > .project:hover,
+.product-grid.is-flipbook > .project:focus-within {
+  transform: none;
+}
