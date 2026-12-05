@@ -108,7 +108,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .case-study{background:white;border:1px solid #ebd9df;border-radius:24px;overflow:hidden;scroll-margin-top:65px}
 .case-header{display:grid;grid-template-columns:1.15fr 1fr;background:#e4f1ac}
 .case-heading,.case-content{padding:clamp(24px,4vw,48px)}
-.case-heading h2{font-size:clamp(2.4rem,5vw,4.6rem);margin:0 0 12px}
+.case-heading h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:.91;letter-spacing:-.078em;margin:0 0 12px}
 .case-heading p:last-child{max-width:520px;margin:0;font-size:1.08rem}
 .case-heading .internship-role{font-weight:700}
 .case-header .cover{aspect-ratio:auto;min-height:250px;border:0}
@@ -134,8 +134,8 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 }
 #vaseline-sun-uv-sport details { background: #f0f8d2; }
 #kglow-campaign details { background: #ffe9f1; }
-.internship-nav a[href="#vaseline-sun-uv-sport"]:is(:hover, [aria-current]) { background: #9fed72; }
-.internship-nav a[href="#kglow-campaign"]:is(:hover, [aria-current]) { background: #ffa9c8; }
+.internship-nav a[href="../vaseline/"]:is(:hover, [aria-current]) { background: #9fed72; }
+.internship-nav a[href="../garnier/"]:is(:hover, [aria-current]) { background: #ffa9c8; }
 .valora, .garnier, .hero-image-sun, .hero-image-glow {
   background-image: linear-gradient(var(--campaign-tone), var(--campaign-tone)), url('campaigns.webp');
   background-size: 100% 100%, 200% auto;
