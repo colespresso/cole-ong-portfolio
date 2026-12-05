@@ -54,18 +54,3 @@
 .product-grid.is-flipbook > .project:focus-within {
   transform: none;
 }
-
-.chapter-controls:not([hidden]) { flex-wrap: wrap; }
-.chapter-controls .chapter-playback { padding-inline: .9rem; }
-
-.product-grid.is-flipbook > .project.chapter-under-page {
-  visibility: visible;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.product-grid.is-flipbook > .project.chapter-turning-page {
-  z-index: 2;
-  pointer-events: none;
-  box-shadow: 12px 10px 30px #26191f35;
-}
