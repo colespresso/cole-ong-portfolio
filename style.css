@@ -94,7 +94,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(5.4rem,12.2vw,11.6rem);letter-spacing
 .project-body{padding:clamp(18px,3vw,32px)}
 .case-link{border:0;padding:0;color:var(--pink)}
 .about{background:#e4f1ac;border-radius:22px;border:0}
-.contact{background:var(--cloud);color:var(--ink);border-radius:22px;border:0}
+.contact{background:#e4f1ac;color:var(--ink);border-radius:22px;border:0}
 .contact h2{color:var(--ink)}
 .contact .button:not(.solid){border-color:#959ca8}
 .tags li{border-color:#7c8951}
