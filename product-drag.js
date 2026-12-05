@@ -4,20 +4,11 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
   const image = panel.querySelector('img');
   let x = 0, y = 0, limitX = 0, limitY = 0;
   let frame = 0, drag = null, moved = false, seen = false, entered = false;
-  let angle = 0, width = 0, height = 0;
+  let width = 0, height = 0;
   const clamp = (value, limit) => Math.min(limit, Math.max(0, value));
 
   function render() {
-    const sin = Math.abs(Math.sin(angle));
-    const cos = Math.abs(Math.cos(angle));
-    const rotatedWidth = width * cos + height * sin;
-    const rotatedHeight = width * sin + height * cos;
-    const scale = Math.min(1, panel.clientWidth / rotatedWidth, panel.clientHeight / rotatedHeight);
-    const half = rotatedWidth * scale / 2;
-    const centerX = Math.max(half, Math.min(panel.clientWidth - half, x + width / 2));
-    const bottom = Math.max(rotatedHeight * scale, y + height);
-    const centerY = Math.min(panel.clientHeight, bottom) - rotatedHeight * scale / 2;
-    image.style.transform = `translate(${centerX - width / 2}px, ${centerY - height / 2}px) rotate(${angle}rad) scale(${scale})`;
+    image.style.transform = `translate(${x}px, ${y}px)`;
   }
 
   function measure() {
@@ -54,17 +45,15 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
     drop();
   }
 
-  function drop(tip = 0) {
+  function drop() {
     drag = null;
     image.style.cursor = 'grab';
     if (reduceMotion.matches) {
       y = limitY;
-      angle = tip;
       render();
       return;
     }
     let velocity = 0;
-    let landedAt;
     let previous = performance.now();
     function fall(now) {
       const dt = Math.min(.032, (now - previous) / 1000);
@@ -73,18 +62,12 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
       y += velocity * dt;
       if (y >= limitY) {
         y = limitY;
-        landedAt ??= now;
         velocity *= -.25;
-        if (Math.abs(velocity) < 45 && (!tip || now - landedAt >= 380)) {
-          angle = tip;
+        if (Math.abs(velocity) < 45) {
           frame = 0;
           render();
           return;
         }
-      }
-      if (tip && landedAt !== undefined) {
-        const progress = Math.min(1, (now - landedAt) / 380);
-        angle = tip * (1 - (1 - progress) ** 3);
       }
       render();
       frame = requestAnimationFrame(fall);
@@ -98,10 +81,9 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
     event.preventDefault();
     cancelAnimationFrame(frame);
     entered = true;
-    angle = 0;
     render();
     const bounds = panel.getBoundingClientRect();
-    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: event.clientX - bounds.left - x,
+    drag = { id: event.pointerId, x: event.clientX - bounds.left - x,
       y: event.clientY - bounds.top - y };
     image.setPointerCapture(event.pointerId);
     image.style.cursor = 'grabbing';
@@ -118,16 +100,10 @@ for (const panel of document.querySelectorAll('.product-grid .product-shot')) {
     image.addEventListener(eventName, event => {
       if (drag?.id === event.pointerId) {
         moved = true;
-        const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
-        const direction = event.clientX < drag.startX ? -1 : 1;
-        drop(typeCanTip(event.type, distance) ? direction * Math.PI / 2 : 0);
+        drop();
       }
     });
   }
-  function typeCanTip(type, distance) {
-    return type === 'pointerup' && distance >= 12;
-  }
-
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
