@@ -1,0 +1,102 @@
+.product-grid .product-shot {
+  isolation: isolate;
+}
+
+.product-grid .product-shot > img {
+  z-index: 1;
+}
+
+.product-effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.product-rain i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: 100%;
+  animation: product-drip var(--time) var(--delay) cubic-bezier(.42, 0, .7, .72) infinite;
+}
+
+.product-rain i::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 100%;
+  height: calc(var(--size) * 1.65);
+  border-radius: 65% 65% 48% 48%;
+  background: radial-gradient(ellipse at 32% 27%, #fffe 0 10%, transparent 42%),
+    linear-gradient(90deg, #758d2726, #ffffff43 60%, #fff9);
+  box-shadow: 0 1px 2px #4e670b49, inset 0 -2px 2px #fff9;
+}
+
+@keyframes product-drip {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100% + 16px)); }
+}
+
+.product-flow {
+  width: 100%;
+  height: 100%;
+}
+
+.product-flow path {
+  fill: none;
+  stroke: #fff0f7;
+  stroke-width: 15;
+  stroke-linecap: round;
+  stroke-dasharray: 155 680;
+  filter: drop-shadow(0 0 9px #ff427b);
+  opacity: .73;
+  animation: product-current 2.7s linear infinite;
+}
+
+.product-flow path:nth-child(even) {
+  stroke-width: 6;
+  stroke-dasharray: 8 55 18 100 6 83;
+  animation-duration: 1.25s;
+}
+
+.product-flow path:nth-child(n+3) {
+  animation-direction: reverse;
+}
+
+@keyframes product-current {
+  to { stroke-dashoffset: -835; }
+}
+
+.product-flow path:nth-child(even) {
+  animation-name: product-current-bubbles;
+}
+
+@keyframes product-current-bubbles {
+  to { stroke-dashoffset: -270; }
+}
+
+.product-reflection::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent 2%, #fff2 36%, #fff8 54%, #fff2 72%, transparent 98%);
+  animation: product-sweep 4s linear infinite;
+}
+
+@keyframes product-sweep {
+  from { transform: translateX(-150%) skewX(-16deg); }
+  to { transform: translateX(370%) skewX(-16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-effect {
+    display: none;
+  }
+
+  .product-effect * {
+    animation: none;
+  }
+}
