@@ -29,16 +29,6 @@
   padding-inline-end: .08em;
 }
 
-@supports (background-clip: text) {
-  .k-glow-title span {
-    background: linear-gradient(178deg, #323742 6%, #eef4ff 34%, #fff 45%, #737d8e 49%, #282d38 58%, #afb9ca 77%, #f8fcff 87%, #4a5364 100%);
-    background-clip: text;
-    color: transparent;
-    -webkit-text-stroke: .012em #343949;
-    filter: drop-shadow(0 .035em .025em #662d5077);
-  }
-}
-
 .k-glow-sparkles i {
   position: absolute;
   width: .29em;
