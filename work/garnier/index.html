@@ -108,10 +108,7 @@
 }
 
 .k-glow-social h2 {
-  font-size: min(2.7rem, calc((100cqi - 2 * var(--social-inset)) / 29));
-  font-weight: 700;
-  letter-spacing: -.055em;
-  line-height: .99;
+  font-size: min(2.7rem, calc((100cqi - 2 * var(--social-inset)) / 33));
   white-space: nowrap;
 }
 
@@ -176,11 +173,16 @@
   text-align: center;
 }
 
+.k-glow-social h2,
+.k-glow-studio-copy h2 {
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
 .k-glow-studio-copy h2 {
   color: var(--pink);
   font-size: clamp(1.6rem, 3.6vw, 3.65rem);
-  letter-spacing: -.045em;
-  line-height: 1.08;
   margin: 0 0 clamp(14px, 2vw, 30px);
 }
 
