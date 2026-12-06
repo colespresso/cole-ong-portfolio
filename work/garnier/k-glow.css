@@ -1,0 +1,60 @@
+.k-glow-opening {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 4vw, 60px);
+  background: radial-gradient(ellipse at 4% 0%, #5f1e42 0%, #21101e 52%, #130c15 100%);
+  color: #fff5f9;
+}
+
+.k-glow-opening .case-heading {
+  padding: 0;
+  background: transparent;
+}
+
+.k-glow-opening .label,
+.k-glow-opening h1 span {
+  color: #ffa9c8;
+}
+
+.k-glow-opening h1 {
+  font-size: clamp(2.8rem, 6vw, 6.5rem);
+  line-height: .9;
+  margin-block: 16px 24px;
+}
+
+.k-glow-opening h1 span {
+  display: block;
+}
+
+.k-glow-opening .case-heading > :last-child {
+  margin-bottom: 0;
+}
+
+.k-glow-film {
+  min-width: 0;
+  margin: 0;
+}
+
+.k-glow-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b080d;
+  border: 1px solid #ffa9c866;
+  border-radius: 12px;
+}
+
+.k-glow-film figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #ffd7e5;
+  font: 400 .8rem/1.4 var(--mono);
+}
+
+@media (max-width: 760px) {
+  .k-glow-opening { grid-template-columns: minmax(0, 1fr); }
+}
