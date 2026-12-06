@@ -10,6 +10,37 @@
 <link rel="stylesheet" href="product-background-motion.css?v=brand-badges">
 <script src="hero-name.js" defer></script>
 <script src="product-drag.js?v=grab-effects" defer></script>
+
+<style>
+/* Center landing-page content on mobile without changing desktop or animations. */
+@media (max-width: 760px) {
+  .landing-page #main { text-align: center; }
+  .landing-page .about-strategy,
+  .landing-page .strategy-tree,
+  .landing-page .work,
+  .landing-page .project-body,
+  .landing-page .contact { text-align: center; }
+  .landing-page .product-meta { align-items: center; }
+  .landing-page .product-grid .case-link { align-self: center; }
+  .landing-page .contact-links {
+    justify-content: center;
+    flex-wrap: nowrap !important;
+    gap: clamp(5px, 1.5vw, 12px);
+  }
+  .landing-page .contact-links .button {
+    white-space: nowrap;
+    min-width: 0;
+    font-size: clamp(.65rem, 3.2vw, .95rem);
+    padding-inline: clamp(5px, 2vw, 14px);
+  }
+  .landing-page .contact-phone-art {
+    justify-self: center;
+    margin-inline: 0;
+    width: min(100%, 330px);
+  }
+  .landing-page .brand-label { text-align: center; }
+}
+</style>
 </head>
 <body class="landing-page">
 <a class="skip" href="#main">Skip to content</a>
