@@ -236,6 +236,86 @@
 @media (max-width: 470px) {
   .transitions-scorecard-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.transitions-claims {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  margin-bottom: clamp(32px, 5vw, 64px);
+  padding: clamp(20px, 3.5vw, 48px);
+  border-radius: 22px;
+  background: var(--cloud);
+}
+
+.transitions-claims h2 {
+  margin: 0 0 .45em;
+  font-size: clamp(2rem, 4vw, 3.85rem);
+  line-height: 1;
+}
+
+.transitions-claims p { margin: 0; }
+
+.transitions-claim-review {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid #c8ced9;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.transitions-claim-review legend {
+  padding-inline: .5em;
+  font-weight: 900;
+}
+
+.transitions-claim-review input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.transitions-claim-review label {
+  display: inline-block;
+  margin: 0 .2rem .6rem 0;
+  padding: .46em .85em;
+  border: 1px solid #9aa2b0;
+  border-radius: 99px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.transitions-claim-review input:checked + label {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.transitions-claim-review input:focus-visible + label {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.transitions-claim-panel { display: none; }
+
+#th-claim-original:checked ~ .transitions-claim-original,
+#th-claim-adapted:checked ~ .transitions-claim-adapted {
+  display: block;
+}
+
+.transitions-claim-panel blockquote {
+  margin: .5rem 0 .65rem;
+  font-size: clamp(1.45rem, 2.75vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+@media (max-width: 820px) {
+  .transitions-claims { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -338,6 +418,27 @@
 </ul>
 </div>
 </div>
+</section>
+<section class="transitions-claims" aria-labelledby="transitions-claims-title">
+<div>
+<h2 id="transitions-claims-title">Localising Gen S Claims</h2>
+<p>Partnered with Legal and local marketing teams to validate and finalise <em>Gen S</em> product claims and disclaimers, ensuring regulatory compliance and brand positioning consistency across <strong>10 APAC markets</strong>.</p>
+</div>
+<fieldset class="transitions-claim-review">
+<legend>Thailand claim review</legend>
+<input type="radio" name="th-claim" id="th-claim-original" checked>
+<label for="th-claim-original">Original claim</label>
+<input type="radio" name="th-claim" id="th-claim-adapted">
+<label for="th-claim-adapted">Adapted claim</label>
+<div class="transitions-claim-panel transitions-claim-original">
+<blockquote>“Fastest to adapt to light”</blockquote>
+<p>During the Thailand review, Legal flagged “fastest” as a superlative that needed to be removed for this claim.</p>
+</div>
+<div class="transitions-claim-panel transitions-claim-adapted">
+<blockquote>“Adapts to light amazingly fast”</blockquote>
+<p>The revised wording kept the focus on speed of adaptation while removing the highest-ranking comparison.</p>
+</div>
+</fieldset>
 </section>
 <footer class="contact transitions-contact">
 <p class="eyebrow">CONTACT</p><h2>Let's do launch talk.</h2>
