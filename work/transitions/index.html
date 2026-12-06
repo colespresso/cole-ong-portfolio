@@ -70,6 +70,55 @@
   border-color: #c1c8d3;
   color: var(--ink);
 }
+
+.transitions-contributions {
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.transitions-contributions h2 {
+  font-size: clamp(2rem, 6.5vw, 4.75rem);
+}
+
+.transitions-event {
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--cloud);
+}
+
+.transitions-event video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  align-self: stretch;
+  object-fit: cover;
+  background: #000;
+  pointer-events: none;
+}
+
+.transitions-event-copy {
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.transitions-event-copy h3 {
+  font-size: clamp(1.45rem, 2.8vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.transitions-event-copy p {
+  margin: 0;
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .transitions-event { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -103,6 +152,18 @@
 </header>
 </article>
 </div>
+<section class="transitions-contributions" aria-labelledby="transitions-contributions-title">
+<h2 id="transitions-contributions-title">Main<em>contributions</em></h2>
+<div class="transitions-event">
+<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" poster="event.webp" aria-label="Transitions Gen S APAC introduction event recap">
+<source src="event.mp4" type="video/mp4">
+</video>
+<div class="transitions-event-copy">
+<h3>Internal Branding Event Ownership</h3>
+<p>Planned and executed logistics and outreach for a 2-hour internal engagement event introducing upcoming <em>Transitions<sup>®</sup> Gen S</em> product to 80+ cross-functional leaders in APAC.</p>
+</div>
+</div>
+</section>
 <footer class="contact transitions-contact">
 <p class="eyebrow">CONTACT</p><h2>Let's do launch talk.</h2>
 <div class="contact-links" style="flex-wrap: wrap;"><a class="button solid" href="mailto:ongjiayi20@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/cole-ong/">LinkedIn</a><a class="button" href="https://wa.me/6591540510">WhatsApp</a></div>
