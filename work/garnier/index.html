@@ -250,9 +250,13 @@
   background: #ffe1ed;
 }
 
+.k-glow-rollout-copy h3 {
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+}
+
 .k-glow-rollout-copy p {
   margin: 0;
-  font-size: clamp(1.2rem, 2.4vw, 2.2rem);
+  font-size: clamp(1.1rem, 2.15vw, 2rem);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -311,6 +315,8 @@
   bottom: 7%;
   width: 58%;
   max-width: 38px;
+  z-index: 1;
+  pointer-events: none;
   aspect-ratio: 1;
   background: linear-gradient(145deg, #444b5b 0%, #faffff 27%, #9aa5b7 43%, #323a49 52%, #fff 74%, #626c80 100%);
   transform: rotate(-13deg);
@@ -488,5 +494,29 @@
 <div class="contact-links"><a class="button solid" href="mailto:ongjiayi20@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/cole-ong/">LinkedIn</a></div>
 </footer>
 </main>
+<script>
+const calendar = document.querySelector('#k-glow-rollout');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const dateCells = [...calendar.querySelectorAll('tbody td:not(.k-glow-calendar-empty)')];
+const stickers = [...calendar.querySelectorAll('.calendar-sticker')];
+
+window.setInterval(() => {
+  if (motionPreference.matches || document.hidden) return;
+
+  const vacantDates = dateCells.filter(cell => !cell.querySelector('.calendar-sticker'));
+  for (const sticker of stickers) {
+    const index = Math.floor(Math.random() * vacantDates.length);
+    const [destination] = vacantDates.splice(index, 1);
+    const before = sticker.getBoundingClientRect();
+    destination.append(sticker);
+    const after = sticker.getBoundingClientRect();
+
+    sticker.animate([
+      { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) rotate(-13deg)` },
+      { transform: 'translate(0, 0) rotate(-13deg)' }
+    ], { duration: 560, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+}, 2000);
+</script>
 </body>
 </html>
