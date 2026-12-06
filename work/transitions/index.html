@@ -82,32 +82,34 @@
 .transitions-event {
   display: grid;
   grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
   border-radius: 22px;
   background: var(--cloud);
 }
 
-.transitions-event video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  align-self: center;
-  object-fit: contain;
+.transitions-event-media {
+  position: relative;
   background: #000;
+}
+
+.transitions-event-media::before {
+  content: "";
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+
+.transitions-event video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
 }
 
 .transitions-event-copy {
   padding: clamp(20px, 3vw, 40px);
-}
-
-.transitions-event-copy h3 {
-  font-size: clamp(1.45rem, 2.8vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -.045em;
-  line-height: 1.08;
 }
 
 .transitions-event-copy p {
@@ -166,12 +168,13 @@
 <section class="transitions-contributions" aria-labelledby="transitions-contributions-title">
 <h2 id="transitions-contributions-title">Main<em>contributions</em></h2>
 <div class="transitions-event">
+<div class="transitions-event-media">
 <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" poster="event.webp" aria-label="Transitions Gen S APAC introduction event recap">
-<source src="event.mp4" type="video/mp4">
+<source src="event-87s.mp4" type="video/mp4">
 </video>
+</div>
 <div class="transitions-event-copy">
-<h3>Internal Branding Event Ownership</h3>
-<p>Planned and executed logistics and outreach for a 2-hour internal engagement event introducing upcoming <em>Transitions<sup>®</sup> Gen S</em> product to 80+ cross-functional leaders in APAC.</p>
+<p><strong>Planned and executed logistics and outreach for a 2-hour internal engagement event introducing upcoming <em>Transitions<sup>®</sup> Gen S</em> product to 80+ cross-functional leaders in APAC.</strong></p>
 <ul>
 <li>Partnered with the TRS APAC team to curate and finalise the event invite list.</li>
 <li>Developed and distributed two waves of event collaterals online to drive anticipation and communicate key details.</li>
