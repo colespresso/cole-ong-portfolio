@@ -435,6 +435,16 @@
     display: inline;
   }
 }
+
+/* Keep the dossier title on one line on mobile. */
+@media (max-width: 760px) {
+  .k-glow-dossier-copy { container-type: inline-size; }
+  .k-glow-dossier-copy h3 {
+    font-size: min(6.6cqi, 1.75rem);
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
