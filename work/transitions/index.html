@@ -7,7 +7,73 @@
 <meta name="theme-color" content="#fffaf8">
 <title>Transitions Gen S | Cole Ong</title>
 <link rel="stylesheet" href="../../style.css?v=case-pages">
+<link rel="stylesheet" href="../garnier/k-glow.css?v=title-position">
+<link rel="preload" as="image" href="../garnier/k-glow-poster.webp" fetchpriority="high">
 <style>
+
+.k-glow-metal {
+  color: #d4d8e0;
+  font-weight: inherit;
+}
+
+@supports (background-clip: text) {
+  .k-glow-metal {
+    background: linear-gradient(155deg, #aab2bf, #eef1f5 46%, #bac2cf 100%);
+    display: inline-block;
+    padding-inline-end: .18em;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.k-glow-title .k-glow-accent {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+}
+
+.k-glow-metal {
+  filter: drop-shadow(.015em .045em .035em #3c294050);
+}
+.k-glow-accent .k-glow-sparkles i {
+  inset: var(--y) auto auto var(--x);
+  width: var(--size);
+  background: #fff;
+  clip-path: polygon(50% 0, 59% 37%, 100% 50%, 59% 61%, 50% 100%, 39% 61%, 0 50%, 39% 37%);
+  animation: k-glow-glitter 1.65s var(--delay) ease-out infinite;
+}
+
+@keyframes k-glow-glitter {
+  0%, 68%, 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.9); opacity: 1; }
+  43% { transform: translate(-50%, -50%) scale(.8); opacity: .58; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-glow-accent .k-glow-sparkles { display: none; }
+}
+
+.k-glow-film {
+  position: relative;
+  isolation: isolate;
+  background: #f3c6d8 url("../garnier/k-glow-poster.webp") center / cover no-repeat;
+}
+
+.k-glow-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity .6s ease-out;
+}
+
+.k-glow-film.is-playing::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-glow-film::after { transition: none; }
+}
+
 .contact.transitions-contact {
   background: var(--cloud);
 }
@@ -38,24 +104,25 @@
 </nav>
 <div class="internships">
 <article class="case-study" id="transitions-gen-s">
-<header class="case-header">
+<header class="case-header k-glow-opening">
 <div class="case-heading">
-<p class="label">ESSILORLUXOTTICA / TRANSITIONS</p>
-<h1>Transitions Gen S</h1>
-<p class="internship-role">Regional Marketing Intern · Jun–Dec 2024</p>
-<p>I helped ten APAC markets prepare for the Gen S launch with local plans, a shared KPI scorecard and reviewed product language.</p>
+<p class="label">L’ORÉAL / GARNIER DMI</p>
+<h1 class="k-glow-title" style="margin-block: auto;">
+<span>Step Into</span>
+<span>The World</span>
+<span>Of <span class="k-glow-accent"><b class="k-glow-metal">K-GLOW</b><i class="k-glow-sparkles" aria-hidden="true"><i style="--x:2%;--y:26%;--size:3px;--delay:-0s"></i><i style="--x:7%;--y:10%;--size:10px;--delay:-0.85s"></i><i style="--x:14%;--y:14%;--size:9px;--delay:-0.15s"></i><i style="--x:22%;--y:5%;--size:8px;--delay:-1s"></i><i style="--x:30%;--y:13%;--size:7px;--delay:-0.3s"></i><i style="--x:36%;--y:8%;--size:6px;--delay:-1.15s"></i><i style="--x:45%;--y:5%;--size:5px;--delay:-0.45s"></i><i style="--x:52%;--y:13%;--size:4px;--delay:-1.3s"></i><i style="--x:61%;--y:7%;--size:3px;--delay:-0.6s"></i><i style="--x:69%;--y:14%;--size:10px;--delay:-1.45s"></i><i style="--x:77%;--y:6%;--size:9px;--delay:-0.75s"></i><i style="--x:85%;--y:12%;--size:8px;--delay:-0.05s"></i><i style="--x:94%;--y:7%;--size:7px;--delay:-0.9s"></i><i style="--x:97%;--y:25%;--size:6px;--delay:-0.2s"></i><i style="--x:94%;--y:47%;--size:5px;--delay:-1.05s"></i><i style="--x:96%;--y:71%;--size:4px;--delay:-0.35s"></i><i style="--x:92%;--y:87%;--size:3px;--delay:-1.2s"></i><i style="--x:85%;--y:91%;--size:10px;--delay:-0.5s"></i><i style="--x:77%;--y:85%;--size:9px;--delay:-1.35s"></i><i style="--x:68%;--y:95%;--size:8px;--delay:-0.65s"></i><i style="--x:58%;--y:86%;--size:7px;--delay:-1.5s"></i><i style="--x:49%;--y:94%;--size:6px;--delay:-0.8s"></i><i style="--x:40%;--y:87%;--size:5px;--delay:-0.1s"></i><i style="--x:30%;--y:96%;--size:4px;--delay:-0.95s"></i><i style="--x:22%;--y:87%;--size:3px;--delay:-0.25s"></i><i style="--x:14%;--y:93%;--size:10px;--delay:-1.1s"></i><i style="--x:6%;--y:84%;--size:9px;--delay:-0.4s"></i><i style="--x:2%;--y:65%;--size:8px;--delay:-1.25s"></i></i></span></span>
+</h1>
+<div class="k-glow-credits">
+<p class="internship-role">Campaign &amp; Content Management Intern</p>
+<p class="k-glow-date">Jan–Jul 2026</p>
 </div>
-<div class="cover lenses" aria-hidden="true"><div class="lens-art"><i></i><i></i></div></div>
+</div>
+<div class="k-glow-film" oncontextmenu="return false">
+<video autoplay preload="auto" muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" poster="../garnier/k-glow-poster.webp" aria-label="Garnier K-GLOW 15-second campaign film">
+<source src="../garnier/k-glow-15s.mp4" type="video/mp4">
+</video>
+</div>
 </header>
-<div class="case-content">
-<div><h3>The brief</h3><p>Gen S needed a coordinated regional introduction across markets with different launch plans and local requirements. The team needed visibility into execution, measurement and which product claims could be used.</p></div>
-<div><h3>My contribution</h3>
-<p><strong>Built market launch plans.</strong> I helped translate regional direction into country-level plans, giving the APAC team a view of how ten markets were preparing for launch.</p>
-<p><strong>Co-developed the KPI scorecard.</strong> I worked on a common reporting structure so teams could track launch execution and performance across markets using the same framework.</p>
-<p><strong>Coordinated product claims and internal communications.</strong> I partnered with Legal and local marketing teams to validate claims and disclaimers across ten markets. I also planned an internal introduction to Gen S for 80+ APAC leaders.</p>
-</div>
-<details><summary>Additional launch planning work</summary><p>I built a pricing database as part of the regional marketing work, giving teams a shared reference for comparing pricing across markets.</p></details>
-</div>
 </article>
 </div>
 <footer class="contact transitions-contact">
@@ -63,5 +130,26 @@
 <div class="contact-links" style="flex-wrap: wrap;"><a class="button solid" href="mailto:ongjiayi20@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/cole-ong/">LinkedIn</a><a class="button" href="https://wa.me/6591540510">WhatsApp</a></div>
 </footer>
 </main>
+<script>
+{
+  const film = document.querySelector('.k-glow-film');
+  const cutdown = film.querySelector('video');
+
+  function revealCutdown() {
+    const reveal = () => film.classList.add('is-playing');
+    if ('requestVideoFrameCallback' in cutdown) {
+      cutdown.requestVideoFrameCallback(reveal);
+    } else {
+      requestAnimationFrame(reveal);
+    }
+  }
+
+  if (cutdown.readyState >= 2 && !cutdown.paused) {
+    revealCutdown();
+  } else {
+    cutdown.addEventListener('playing', revealCutdown, { once: true });
+  }
+}
+</script>
 </body>
 </html>
