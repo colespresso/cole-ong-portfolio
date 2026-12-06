@@ -531,6 +531,19 @@
   }
 }
 
+
+.k-glow-dossier-mobile-break { display: none; }
+@media (max-width: 760px) {
+  #main .k-glow-dossier-copy h3 {
+    font-size: clamp(1.4rem, 5.8vw, 2rem);
+    white-space: normal;
+    line-height: 1.15;
+    overflow-wrap: normal;
+    text-align: center;
+  }
+  .k-glow-dossier-mobile-break { display: block; }
+}
+
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
@@ -574,7 +587,7 @@
 <div class="k-glow-dossier">
 <img src="k-glow-dossier-v2.webp" width="2048" height="1153" loading="lazy" decoding="async" alt="Garnier Color Naturals K-GLOW Communications Dossier cover showing the campaign model and three hair colour shades">
 <div class="k-glow-dossier-copy">
-<h3>K-GLOW Communications Dossier</h3>
+<h3>K-GLOW Communications<span class="k-glow-dossier-mobile-break"></span> Dossier</h3>
 <p>Led development of campaign communication dossier, synthesizing 360° asset ecosystem and content strategy for regional adoption across SAP markets.</p>
 <ul>
 <li>Business Insight</li>
