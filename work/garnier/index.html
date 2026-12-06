@@ -236,6 +236,99 @@
   transform: scale(1.32);
   transform-origin: 50% 36%;
 }
+
+.k-glow-rollout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 56px);
+  margin-bottom: clamp(32px, 5vw, 64px);
+  padding: clamp(18px, 3vw, 42px);
+  border-radius: 24px;
+  background: #ffe1ed;
+}
+
+.k-glow-rollout > p {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.k-glow-calendar {
+  padding: clamp(10px, 1.8vw, 24px);
+  border-radius: 16px;
+  background: #fff7fb;
+}
+
+.k-glow-calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: clamp(.7rem, 1.35vw, .95rem);
+}
+
+.k-glow-calendar caption {
+  padding: 0 .2em .7em;
+  text-align: left;
+}
+
+.k-glow-calendar caption span {
+  display: block;
+  color: #86294e;
+  font: 700 .75rem/1.4 var(--mono);
+}
+
+.k-glow-calendar caption strong {
+  font-size: clamp(1.6rem, 3.5vw, 3rem);
+  letter-spacing: -.06em;
+}
+
+.k-glow-calendar th {
+  padding: .35em 0;
+  color: #86294e;
+  text-align: left;
+}
+
+.k-glow-calendar td {
+  position: relative;
+  height: clamp(32px, 4.6vw, 63px);
+  padding: .35em;
+  border-radius: 5px;
+  background: #ffd2e4;
+  font-weight: 700;
+  vertical-align: top;
+}
+
+.k-glow-calendar .k-glow-calendar-empty { background: #f9edf2; }
+
+.calendar-sticker {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  width: 50%;
+  max-width: 32px;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #555d70 3%, #faffff 30%, #8c97af 48%, #394352 55%, #f8fbff 79%, #929cad 100%);
+  transform: rotate(-13deg);
+}
+
+.calendar-sticker.star {
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 63%, 50% 100%, 38% 63%, 0 50%, 38% 36%);
+}
+
+.calendar-sticker.heart {
+  clip-path: polygon(50% 20%, 66% 8%, 83% 10%, 96% 25%, 96% 43%, 83% 63%, 50% 94%, 17% 63%, 4% 43%, 4% 25%, 17% 10%, 34% 8%);
+}
+
+.calendar-sticker.diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+@media (max-width: 760px) {
+  .k-glow-rollout { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -368,6 +461,22 @@
 </video>
 </div>
 <p><strong>Worked with StudioFX Paris to develop K-GLOW AI Motion Pack Shots using a mix of OMI 3D Rendering Technology (Digital Twins) &amp; Generative AI.</strong></p>
+</section>
+<section class="k-glow-rollout" id="k-glow-rollout" aria-label="K-GLOW social launch calendar">
+<p>Strategized and cascaded a 30-day K-GLOW social launch calendar for SAP markets, aligning multi-phase asset rollout for cohesive campaign activation.</p>
+<div class="k-glow-calendar">
+<table>
+<caption><span>K-GLOW SOCIAL LAUNCH</span><strong>July 2026</strong></caption>
+<thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead>
+<tbody>
+<tr><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td>1</td><td>2</td><td>3<i class="calendar-sticker star" aria-hidden="true"></i></td><td>4</td></tr>
+<tr><td>5</td><td>6</td><td>7<i class="calendar-sticker heart" aria-hidden="true"></i></td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><td>12<i class="calendar-sticker star" aria-hidden="true"></i></td><td>13</td><td>14</td><td>15</td><td>16<i class="calendar-sticker diamond" aria-hidden="true"></i></td><td>17</td><td>18</td></tr>
+<tr><td>19</td><td>20</td><td>21<i class="calendar-sticker heart" aria-hidden="true"></i></td><td>22</td><td>23</td><td>24</td><td>25<i class="calendar-sticker star" aria-hidden="true"></i></td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29<i class="calendar-sticker diamond" aria-hidden="true"></i></td><td>30</td><td>31</td><td class="k-glow-calendar-empty"></td></tr>
+</tbody>
+</table>
+</div>
 </section>
 <footer class="contact">
 <p class="eyebrow">CONTACT</p><h2>Let’s talk.</h2>
