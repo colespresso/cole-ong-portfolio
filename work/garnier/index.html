@@ -413,6 +413,22 @@
 .internship-nav a[href="../transitions/"]:hover {
   background: #d5dae2;
 }
+
+/* Two-line mobile hero: Step Into / The World Of K-GLOW. */
+@media (max-width: 760px) {
+  .k-glow-opening .k-glow-title {
+    width: auto;
+    font-size: min(9cqi, 3rem);
+    line-height: 1.08;
+    white-space: nowrap;
+  }
+  .k-glow-opening .k-glow-title > span {
+    padding-inline-end: 0;
+  }
+  .k-glow-opening .k-glow-title > span:nth-child(n + 2) {
+    display: inline;
+  }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
