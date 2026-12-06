@@ -566,6 +566,25 @@
   .k-glow-omi-mobile-break { display: block; }
   #k-glow-omi-title .k-glow-omi-phrase { white-space: nowrap; }
 }
+
+/* Keep all three contact buttons on one row on mobile. */
+@media (max-width: 760px) {
+  #main .contact .contact-links {
+    display: flex;
+    flex-wrap: nowrap !important;
+    justify-content: center;
+    gap: clamp(5px, 1.5vw, 12px);
+    width: 100%;
+  }
+  #main .contact .contact-links .button {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: clamp(.65rem, 3.2vw, .95rem);
+    padding: 10px clamp(5px, 2vw, 14px);
+  }
+}
+
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
