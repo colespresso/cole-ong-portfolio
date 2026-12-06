@@ -470,8 +470,10 @@
   .k-glow-studio-copy h2 {
     grid-area: title;
     margin: 0;
-    font-size: 4.8cqi;
-    white-space: nowrap;
+    font-size: clamp(1.4rem, 5.8vw, 2rem);
+    white-space: normal;
+    line-height: 1.15;
+    text-wrap: balance;
     text-align: center;
   }
   .k-glow-studio-copy h2 span { display: inline; }
