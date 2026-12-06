@@ -337,6 +337,24 @@
 @media (max-width: 760px) {
   .k-glow-rollout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.k-glow-contributions .k-glow-social h2 {
+  font-size: min(2.7rem, calc((100cqi - 2 * var(--social-inset)) / 33));
+}
+
+.k-glow-coming-soon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  padding: .5em;
+  border: 1px solid var(--ink);
+  background: #d8d8d8;
+  color: #000;
+  font-size: clamp(.85rem, 1.6vw, 1.4rem);
+  font-weight: 500;
+  text-align: center;
+  scroll-snap-align: start;
+}
 </style>
 </head>
 <body>
@@ -487,6 +505,24 @@
 <tr><td>28</td><td>29<i class="calendar-sticker note" aria-hidden="true"></i></td><td>30</td><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td></tr>
 </tbody>
 </table>
+</div>
+</section>
+<section class="k-glow-contributions" aria-labelledby="k-glow-other-title">
+<h2 id="k-glow-other-title">Other<em>contributions</em></h2>
+<div class="k-glow-social">
+<h2 id="k-glow-science-title">Expressing Science through Clinical &amp; Purple OMI Assets</h2>
+<div class="k-glow-social-strip" oncontextmenu="return false" role="region" aria-label="Clinical and Purple OMI asset previews" tabindex="0">
+<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/rose-latte.webp" aria-label="Rose Latte Shade Glory">
+<source src="omi/rose-latte.mp4" type="video/mp4">
+</video>
+<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/rose-latte-unboxing.webp" aria-label="Rose Latte unboxing">
+<source src="omi/rose-latte-unboxing.mp4" type="video/mp4">
+</video>
+<div class="k-glow-coming-soon">Coming Soon</div>
+<div class="k-glow-coming-soon">Coming Soon</div>
+<div class="k-glow-coming-soon">Coming Soon</div>
+</div>
+<p><strong>Worked with StudioFX Paris &amp; LeStudio Singapore On Science-led OMI Assets for Clinical Serum &amp; Purple Range.</strong></p>
 </div>
 </section>
 <footer class="contact">
