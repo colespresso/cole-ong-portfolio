@@ -7,13 +7,14 @@
 .k-glow-opening .case-heading {
   display: flex;
   flex-direction: column;
+  gap: clamp(14px, 2vw, 28px);
   container-type: inline-size;
   padding: clamp(20px, 3.2vw, 48px);
 }
 
 .k-glow-opening h1 {
   font-size: min(4.1vw, 19cqi, 4.7rem);
-  margin-block: clamp(14px, 2vw, 32px) 24px;
+  margin-block: auto;
   line-height: .92;
 }
 
@@ -54,8 +55,8 @@
   .k-glow-sparkles i { animation: none; }
 }
 
-.k-glow-credits {
-  margin-top: auto;
+.k-glow-opening .label {
+  margin: 0;
 }
 
 .k-glow-credits p {
