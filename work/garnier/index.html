@@ -560,6 +560,12 @@
   }
 }
 
+
+.k-glow-omi-mobile-break { display: none; }
+@media (max-width: 760px) {
+  .k-glow-omi-mobile-break { display: block; }
+  #k-glow-omi-title .k-glow-omi-phrase { white-space: nowrap; }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
@@ -675,7 +681,7 @@
 </div>
 </section>
 <section class="k-glow-social" aria-labelledby="k-glow-omi-title">
-<h2 id="k-glow-omi-title">Delivering <em>26</em> K-GLOW OMI Assets</h2>
+<h2 id="k-glow-omi-title">Delivering <em>26</em><span class="k-glow-omi-mobile-break"></span> <span class="k-glow-omi-phrase">K-GLOW OMI Assets</span></h2>
 <div class="k-glow-social-strip" oncontextmenu="return false" role="region" aria-label="K-GLOW OMI videos" tabindex="0">
 <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/rose-latte.webp" aria-label="Rose Latte Shade Glory">
 <source src="omi/rose-latte.mp4" type="video/mp4">
