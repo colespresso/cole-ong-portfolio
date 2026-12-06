@@ -497,6 +497,23 @@
     padding: .45em .6em;
   }
 }
+
+/* Center K-GLOW copy on mobile only; retain desktop and media layouts. */
+@media (max-width: 760px) {
+  #main.work-page { text-align: center; }
+  #main .k-glow-opening .case-heading { text-align: center; align-items: center; }
+  #main .k-glow-opening .k-glow-title { margin-inline: auto; text-align: center; }
+  #main .k-glow-title > span { margin-inline: auto; }
+  #main .k-glow-credits,
+  #main .k-glow-contributions h2,
+  #main .k-glow-dossier-copy,
+  #main .k-glow-dossier-copy li,
+  #main .k-glow-rollout-copy,
+  #main .k-glow-calendar caption,
+  #main .k-glow-contact { text-align: center; }
+  #main .k-glow-dossier-copy ul { padding-inline-start: 0; list-style-position: inside; }
+}
+
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
