@@ -458,6 +458,36 @@
     padding-block: 18px;
   }
 }
+
+/* Mobile studio order: title, summary, media, then responsibilities. */
+@media (max-width: 760px) {
+  .k-glow-studio {
+    container-type: inline-size;
+    grid-template-areas: "title title" "summary summary" "photos videos" "tasks tasks";
+    gap: 14px 10px;
+  }
+  .k-glow-studio-copy { display: contents; }
+  .k-glow-studio-copy h2 {
+    grid-area: title;
+    margin: 0;
+    font-size: 4.8cqi;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .k-glow-studio-copy h2 span { display: inline; }
+  .k-glow-studio-copy p {
+    grid-area: summary;
+    margin: 0;
+    font-size: 3cqi;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .k-glow-studio-copy p br { display: none; }
+  .k-glow-studio-copy ul {
+    grid-area: tasks;
+    text-align: center;
+  }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
@@ -546,7 +576,7 @@
 </div>
 <div class="k-glow-studio-copy">
 <h2 id="k-glow-studio-title"><span>Leading the</span> <span>K-GLOW</span> <span>KOL LeStudio</span> <span>Shoot</span></h2>
-<p>Delivering 7 dynamic<br>KOL edits to support<br>content activation</p>
+<p>Delivering 7 dynamic <br>KOL edits to support <br>content activation</p>
 <ul>
 <li>Creative Brief</li>
 <li>KOL Outreach &amp; Casting</li>
