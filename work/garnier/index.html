@@ -342,16 +342,26 @@
   font-size: min(2.7rem, calc((100cqi - 2 * var(--social-inset)) / 33));
 }
 
+.k-glow-other .k-glow-social {
+  background: #ffedac;
+}
+
+.k-glow-other .k-glow-social-strip {
+  background: #f9e7a8;
+}
+
 .k-glow-coming-soon {
   display: grid;
   place-items: center;
   aspect-ratio: 9 / 16;
   padding: .5em;
-  border: 1px solid var(--ink);
-  background: #d8d8d8;
-  color: #000;
-  font-size: clamp(.85rem, 1.6vw, 1.4rem);
-  font-weight: 500;
+  border: 1px solid #e8d69a;
+  background: #fff8dd;
+  color: var(--ink);
+  font-size: clamp(.95rem, 1.85vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.08;
   text-align: center;
   scroll-snap-align: start;
 }
@@ -507,7 +517,7 @@
 </table>
 </div>
 </section>
-<section class="k-glow-contributions" aria-labelledby="k-glow-other-title">
+<section class="k-glow-contributions k-glow-other" aria-labelledby="k-glow-other-title">
 <h2 id="k-glow-other-title">Other<em>contributions</em></h2>
 <div class="k-glow-social">
 <h2 id="k-glow-science-title">Expressing Science through Clinical &amp; Purple OMI Assets</h2>
