@@ -64,6 +64,12 @@
   .transitions-mobile-title .mobile-title-line { display: block; white-space: nowrap; }
 }
 </style>
+<style>
+@media (max-width: 760px) {
+  .landing-page .about-strategy #about-title { font-size: clamp(1rem, 4.9vw, 2rem); }
+  .landing-page #about-title .about-title-line { display: block; white-space: nowrap; }
+}
+</style>
 </head>
 <body class="landing-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +108,7 @@ Today, I tell them through brands.</span></p>
 <section class="about about-strategy" id="about" aria-labelledby="about-title">
 <div>
 <p class="eyebrow">ABOUT ME</p>
-<h2 id="about-title">Brand builder with all-rounded experience in <em>3 axis</em></h2>
+<h2 id="about-title"><span class="about-title-line">Brand builder with all-rounded</span> <span class="about-title-line">experience in <em>3 axis</em></span></h2>
 </div>
 <div class="strategy-trees">
 <div class="strategy-tree">
