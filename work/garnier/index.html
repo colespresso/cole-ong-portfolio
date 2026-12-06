@@ -445,6 +445,17 @@
     overflow-wrap: normal;
   }
 }
+
+/* Let the campaign heading wrap at a readable size on phones. */
+@media (max-width: 760px) {
+  #k-glow-social-title {
+    font-size: clamp(1.4rem, 5.8vw, 2rem);
+    white-space: normal;
+    line-height: 1.15;
+    text-wrap: balance;
+    padding-block: 18px;
+  }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
