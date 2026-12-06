@@ -132,6 +132,46 @@
   line-height: 1.4;
 }
 
+
+.transitions-gtm {
+  margin-bottom: clamp(32px, 5vw, 64px);
+  text-align: center;
+}
+
+.transitions-gtm h2 {
+  max-width: 46ch;
+  margin: 0 auto clamp(22px, 3.2vw, 42px);
+  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.transitions-gtm-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 507fr) minmax(0, 243fr) minmax(0, 436fr);
+  gap: clamp(16px, 2.8vw, 38px);
+}
+
+.transitions-gtm-gallery figure { margin: 0; }
+
+.transitions-gtm-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.transitions-gtm-gallery figcaption {
+  margin-top: .85rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@media (max-width: 650px) {
+  .transitions-gtm-gallery { grid-template-columns: 1fr; }
+  .transitions-gtm-gallery img { width: auto; max-width: 100%; margin-inline: auto; }
+}
 </style>
 </head>
 <body>
@@ -182,6 +222,23 @@
 <li>Partnered with Corporate Communications to secure post-event coverage in the company’s internal newsletter.</li>
 </ul>
 </div>
+</div>
+</section>
+<section class="transitions-gtm" aria-labelledby="transitions-gtm-title">
+<h2 id="transitions-gtm-title">Synthesised Gen S launch initiatives into Go-to-Market strategy decks for APAC markets, driving alignment on internal and external branding plans ahead of launch.</h2>
+<div class="transitions-gtm-gallery">
+<figure>
+<img src="office-takeover.webp" width="507" height="305" loading="lazy" decoding="async" alt="Gen S campaign graphics installed in an office">
+<figcaption>Internal Office Takeover</figcaption>
+</figure>
+<figure>
+<img src="leonardo-experts.webp" width="243" height="301" loading="lazy" decoding="async" alt="Promotional artwork for the Transitions Expert Program">
+<figcaption>Leonardo Certified Experts Program</figcaption>
+</figure>
+<figure>
+<img src="ecp-kits.webp" width="436" height="301" loading="lazy" decoding="async" alt="Gen S brochures, sample lenses and point-of-sale materials">
+<figcaption>Basic ECP Kits</figcaption>
+</figure>
 </div>
 </section>
 <footer class="contact transitions-contact">
