@@ -22,8 +22,10 @@
   color: var(--ink);
 }
 
-.k-glow-opening h1 {
-  font-size: min(4.1vw, 13cqi, 4.7rem);
+.k-glow-opening .k-glow-title,
+.k-glow-opening .k-glow-title span {
+  width: auto;
+  white-space: normal;
 }
 
 .k-glow-title sup {
@@ -53,9 +55,6 @@
   .k-glow-film::after { transition: none; }
 }
 
-@media (max-width: 760px) {
-  .k-glow-opening h1 { font-size: min(10vw, 13cqi, 4rem); }
-}
 
 .contact.transitions-contact {
   background: var(--cloud);
