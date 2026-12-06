@@ -8,6 +8,23 @@
 <title>Step Into The World of K-GLOW | Cole Ong</title>
 <link rel="stylesheet" href="../../style.css?v=case-pages">
 <link rel="stylesheet" href="k-glow.css?v=title-position">
+<style>
+.k-glow-metal {
+  color: #d4d8e0;
+  font-weight: inherit;
+}
+
+@supports (background-clip: text) {
+  .k-glow-metal {
+    background:
+      repeating-linear-gradient(0deg, #fff4 0 1px, #42495730 1px 2px, transparent 2px 4px),
+      linear-gradient(168deg, #a4aab5 4%, #f3f5f8 32%, #c2c8d1 52%, #a8afbd 70%, #e7eaf0 91%);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: .008em #7d8594;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +46,7 @@
 <h1 class="k-glow-title" style="margin-block: auto;">
 <span>Step Into</span>
 <span>The World</span>
-<span>Of <b style="color: #d4d8e0; font-weight: inherit;">K-GLOW</b></span>
+<span>Of <b class="k-glow-metal">K-GLOW</b></span>
 <i class="k-glow-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>
 </h1>
 <div class="k-glow-credits">
