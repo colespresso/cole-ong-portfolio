@@ -317,6 +317,22 @@
 @media (max-width: 820px) {
   .transitions-claims { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the mobile hero heading on two deliberate lines. */
+@media (max-width: 760px) {
+  .k-glow-opening .k-glow-title {
+    font-size: min(10.5cqi, 3.5rem);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .k-glow-opening .k-glow-title span {
+    white-space: nowrap;
+    padding-inline-end: 0;
+  }
+  .k-glow-opening .k-glow-title span:nth-child(n + 2) {
+    display: inline;
+  }
+}
 </style>
 </head>
 <body>
