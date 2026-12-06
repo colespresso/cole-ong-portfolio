@@ -544,6 +544,22 @@
   .k-glow-dossier-mobile-break { display: block; }
 }
 
+
+.k-glow-dossier-copy > .k-glow-dossier-mobile-image { display: none; }
+@media (max-width: 760px) {
+  .k-glow-dossier > img { display: none; }
+  .k-glow-dossier-copy { padding-inline: 0; overflow: hidden; }
+  .k-glow-dossier-copy h3,
+  .k-glow-dossier-copy > p { margin-inline: 20px; }
+  .k-glow-dossier-copy > ul { margin-inline: 20px; }
+  .k-glow-dossier-copy > .k-glow-dossier-mobile-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 20px;
+  }
+}
+
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
@@ -588,6 +604,7 @@
 <img src="k-glow-dossier-v2.webp" width="2048" height="1153" loading="lazy" decoding="async" alt="Garnier Color Naturals K-GLOW Communications Dossier cover showing the campaign model and three hair colour shades">
 <div class="k-glow-dossier-copy">
 <h3>K-GLOW Communications<span class="k-glow-dossier-mobile-break"></span> Dossier</h3>
+<img class="k-glow-dossier-mobile-image" src="k-glow-dossier-v2.webp" width="2048" height="1153" loading="lazy" decoding="async" alt="Garnier Color Naturals K-GLOW Communications Dossier cover showing the campaign model and three hair colour shades">
 <p>Led development of campaign communication dossier, synthesizing 360° asset ecosystem and content strategy for regional adoption across SAP markets.</p>
 <ul>
 <li>Business Insight</li>
