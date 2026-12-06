@@ -68,7 +68,8 @@
   border-radius: 24px;
   background: #ffa9c8;
 }
-.k-glow-dossier-copy h3 {
+.k-glow-dossier-copy h3,
+.k-glow-rollout-copy h3 {
   font-size: clamp(1.45rem, 2.8vw, 2.5rem);
   margin-bottom: 20px;
   overflow-wrap: anywhere;
@@ -176,6 +177,7 @@
 }
 
 .k-glow-dossier-copy h3,
+.k-glow-rollout-copy h3,
 .k-glow-social h2,
 .k-glow-studio-copy h2 {
   font-weight: 900;
@@ -248,7 +250,7 @@
   background: #ffe1ed;
 }
 
-.k-glow-rollout > p {
+.k-glow-rollout-copy p {
   margin: 0;
   font-size: clamp(1.2rem, 2.4vw, 2.2rem);
   font-weight: 700;
@@ -307,23 +309,23 @@
   position: absolute;
   right: 7%;
   bottom: 7%;
-  width: 50%;
-  max-width: 32px;
+  width: 58%;
+  max-width: 38px;
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #555d70 3%, #faffff 30%, #8c97af 48%, #394352 55%, #f8fbff 79%, #929cad 100%);
+  background: linear-gradient(145deg, #444b5b 0%, #faffff 27%, #9aa5b7 43%, #323a49 52%, #fff 74%, #626c80 100%);
   transform: rotate(-13deg);
 }
 
 .calendar-sticker.star {
-  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 63%, 50% 100%, 38% 63%, 0 50%, 38% 36%);
+  clip-path: polygon(50% 0, 63% 34%, 100% 38%, 72% 63%, 81% 100%, 50% 80%, 19% 100%, 28% 63%, 0 38%, 37% 34%);
 }
 
 .calendar-sticker.heart {
-  clip-path: polygon(50% 20%, 66% 8%, 83% 10%, 96% 25%, 96% 43%, 83% 63%, 50% 94%, 17% 63%, 4% 43%, 4% 25%, 17% 10%, 34% 8%);
+  clip-path: polygon(50% 96%, 15% 64%, 5% 51%, 1% 36%, 4% 22%, 12% 11%, 23% 6%, 35% 7%, 44% 13%, 50% 21%, 56% 13%, 65% 7%, 77% 6%, 88% 11%, 96% 22%, 99% 36%, 95% 51%, 85% 64%);
 }
 
-.calendar-sticker.diamond {
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+.calendar-sticker.note {
+  clip-path: polygon(47% 8%, 86% 0, 86% 22%, 60% 29%, 60% 72%, 56% 83%, 46% 92%, 33% 97%, 19% 97%, 9% 92%, 4% 83%, 6% 72%, 14% 63%, 26% 58%, 38% 57%, 47% 60%);
 }
 
 @media (max-width: 760px) {
@@ -462,8 +464,11 @@
 </div>
 <p><strong>Worked with StudioFX Paris to develop K-GLOW AI Motion Pack Shots using a mix of OMI 3D Rendering Technology (Digital Twins) &amp; Generative AI.</strong></p>
 </section>
-<section class="k-glow-rollout" id="k-glow-rollout" aria-label="K-GLOW social launch calendar">
+<section class="k-glow-rollout" id="k-glow-rollout" aria-labelledby="k-glow-rollout-title">
+<div class="k-glow-rollout-copy">
+<h3 id="k-glow-rollout-title">Social Calendar</h3>
 <p>Strategized and cascaded a 30-day K-GLOW social launch calendar for SAP markets, aligning multi-phase asset rollout for cohesive campaign activation.</p>
+</div>
 <div class="k-glow-calendar">
 <table>
 <caption><span>K-GLOW SOCIAL LAUNCH</span><strong>July 2026</strong></caption>
@@ -471,9 +476,9 @@
 <tbody>
 <tr><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td class="k-glow-calendar-empty"></td><td>1</td><td>2</td><td>3<i class="calendar-sticker star" aria-hidden="true"></i></td><td>4</td></tr>
 <tr><td>5</td><td>6</td><td>7<i class="calendar-sticker heart" aria-hidden="true"></i></td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
-<tr><td>12<i class="calendar-sticker star" aria-hidden="true"></i></td><td>13</td><td>14</td><td>15</td><td>16<i class="calendar-sticker diamond" aria-hidden="true"></i></td><td>17</td><td>18</td></tr>
+<tr><td>12<i class="calendar-sticker star" aria-hidden="true"></i></td><td>13</td><td>14</td><td>15</td><td>16<i class="calendar-sticker note" aria-hidden="true"></i></td><td>17</td><td>18</td></tr>
 <tr><td>19</td><td>20</td><td>21<i class="calendar-sticker heart" aria-hidden="true"></i></td><td>22</td><td>23</td><td>24</td><td>25<i class="calendar-sticker star" aria-hidden="true"></i></td></tr>
-<tr><td>26</td><td>27</td><td>28</td><td>29<i class="calendar-sticker diamond" aria-hidden="true"></i></td><td>30</td><td>31</td><td class="k-glow-calendar-empty"></td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29<i class="calendar-sticker note" aria-hidden="true"></i></td><td>30</td><td>31</td><td class="k-glow-calendar-empty"></td></tr>
 </tbody>
 </table>
 </div>
