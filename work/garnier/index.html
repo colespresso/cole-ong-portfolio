@@ -365,6 +365,15 @@
   text-align: center;
   scroll-snap-align: start;
 }
+.k-glow-clinical-frame {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.k-glow-clinical-frame video {
+  transform: scale(1.025);
+}
 </style>
 </head>
 <body>
@@ -522,12 +531,12 @@
 <div class="k-glow-social">
 <h2 id="k-glow-science-title">Expressing Science through Clinical &amp; Purple OMI Assets</h2>
 <div class="k-glow-social-strip" oncontextmenu="return false" role="region" aria-label="Clinical and Purple OMI asset previews" tabindex="0">
-<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/clinical-1.webp" aria-label="Clinical OMI asset 1">
+<div class="k-glow-clinical-frame"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/clinical-1.webp" aria-label="Clinical OMI asset 1">
 <source src="omi/clinical-1.mp4" type="video/mp4">
-</video>
-<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/clinical-2.webp" aria-label="Clinical OMI asset 2">
+</video></div>
+<div class="k-glow-clinical-frame"><video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="360" height="640" poster="omi/clinical-2.webp" aria-label="Clinical OMI asset 2">
 <source src="omi/clinical-2.mp4" type="video/mp4">
-</video>
+</video></div>
 <div class="k-glow-coming-soon">Coming Soon</div>
 <div class="k-glow-coming-soon">Coming Soon</div>
 <div class="k-glow-coming-soon">Coming Soon</div>
