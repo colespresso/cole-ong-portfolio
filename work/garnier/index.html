@@ -516,6 +516,21 @@
   #main .k-glow-dossier-copy li { text-align: left; }
 }
 
+
+@media (max-width: 760px) {
+  #main #k-glow-studio-title {
+    font-size: clamp(1.4rem, 5.8vw, 2rem);
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+  }
+  #main #k-glow-studio-title span { display: inline; }
+  #main #k-glow-studio-title span:nth-child(2)::after {
+    content: "\00000a";
+    white-space: pre;
+  }
+}
+
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
