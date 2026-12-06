@@ -374,7 +374,30 @@
 .k-glow-clinical-frame video {
   transform: scale(1.025);
 }
+
+.k-glow-film {
+  position: relative;
+  isolation: isolate;
+  background: #f3c6d8 url("k-glow-poster.webp") center / cover no-repeat;
+}
+
+.k-glow-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity .6s ease-out;
+}
+
+.k-glow-film.is-playing::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-glow-film::after { transition: none; }
+}
 </style>
+<link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -404,7 +427,7 @@
 </div>
 </div>
 <div class="k-glow-film" oncontextmenu="return false">
-<video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" poster="k-glow-poster.webp" aria-label="Garnier K-GLOW 15-second campaign film">
+<video autoplay preload="auto" muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" poster="k-glow-poster.webp" aria-label="Garnier K-GLOW 15-second campaign film">
 <source src="k-glow-15s.mp4" type="video/mp4">
 </video>
 </div>
@@ -578,6 +601,27 @@ window.setInterval(() => {
     ], { duration: 1150, easing: 'cubic-bezier(.37, 0, .28, 1)' });
   });
 }, 3200);
+</script>
+<script>
+{
+  const film = document.querySelector('.k-glow-film');
+  const cutdown = film.querySelector('video');
+
+  function revealCutdown() {
+    const reveal = () => film.classList.add('is-playing');
+    if ('requestVideoFrameCallback' in cutdown) {
+      cutdown.requestVideoFrameCallback(reveal);
+    } else {
+      requestAnimationFrame(reveal);
+    }
+  }
+
+  if (cutdown.readyState >= 2 && !cutdown.paused) {
+    revealCutdown();
+  } else {
+    cutdown.addEventListener('playing', revealCutdown, { once: true });
+  }
+}
 </script>
 </body>
 </html>
