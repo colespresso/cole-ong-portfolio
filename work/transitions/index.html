@@ -380,6 +380,14 @@
   #main .transitions-kpi-card ul,
   #main .transitions-kpi-card li { text-align: left; }
 }
+
+@media (max-width: 760px) {
+  #main .transitions-gtm-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; align-items: stretch; }
+  #main .transitions-gtm-gallery::-webkit-scrollbar { display: none; }
+  #main .transitions-gtm-gallery figure { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #main .transitions-gtm-gallery img { width: 100%; height: clamp(200px, 65vw, 360px); object-fit: contain; }
+  #main .transitions-gtm-gallery figcaption { min-height: 3em; margin-top: 12px; }
+}
 </style>
 </head>
 <body>
@@ -531,6 +539,27 @@
     cutdown.addEventListener('playing', revealCutdown, { once: true });
   }
 }
+</script>
+<script>
+(() => {
+ const gallery = document.querySelector('.transitions-gtm-gallery');
+ if (!gallery) return;
+ const mobile = matchMedia('(max-width: 760px)');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const slides = Array.from(gallery.children);
+ let timer, clone;
+ function stop(){ clearInterval(timer); timer = undefined; }
+ function start(){ stop(); if (!mobile.matches || reduced.matches || document.hidden) return; timer = setInterval(() => {
+ const w = gallery.clientWidth; if (!w) return;
+ let i = Math.round(gallery.scrollLeft / w);
+ if (i >= slides.length) { gallery.scrollTo({left:0,behavior:'instant'}); i=0; }
+ gallery.scrollTo({left:(i+1)*w,behavior:'smooth'});
+ }, 3500); }
+ function setup(){ stop(); if (clone) {clone.remove(); clone=null;} if(mobile.matches && !reduced.matches){ clone=slides[0].cloneNode(true); clone.setAttribute('aria-hidden','true'); gallery.append(clone); } gallery.scrollTo({left:0,behavior:'instant'}); start(); }
+ gallery.addEventListener('scroll',()=>{ if(clone && gallery.clientWidth && gallery.scrollLeft >= slides.length*gallery.clientWidth-2) gallery.scrollTo({left:0,behavior:'instant'}); },{passive:true});
+ gallery.addEventListener('touchstart',stop,{passive:true}); gallery.addEventListener('touchend',start,{passive:true}); gallery.addEventListener('touchcancel',start,{passive:true});
+ mobile.addEventListener('change',setup); reduced.addEventListener('change',setup); document.addEventListener('visibilitychange',start); setup();
+})();
 </script>
 </body>
 </html>
