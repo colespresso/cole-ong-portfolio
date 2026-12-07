@@ -554,7 +554,7 @@
  let i = Math.round(gallery.scrollLeft / w);
  if (i >= slides.length) { gallery.scrollTo({left:0,behavior:'instant'}); i=0; }
  gallery.scrollTo({left:(i+1)*w,behavior:'smooth'});
- }, 3500); }
+ }, 2000); }
  function setup(){ stop(); if (clone) {clone.remove(); clone=null;} if(mobile.matches && !reduced.matches){ clone=slides[0].cloneNode(true); clone.setAttribute('aria-hidden','true'); gallery.append(clone); } gallery.scrollTo({left:0,behavior:'instant'}); start(); }
  gallery.addEventListener('scroll',()=>{ if(clone && gallery.clientWidth && gallery.scrollLeft >= slides.length*gallery.clientWidth-2) gallery.scrollTo({left:0,behavior:'instant'}); },{passive:true});
  gallery.addEventListener('touchstart',stop,{passive:true}); gallery.addEventListener('touchend',start,{passive:true}); gallery.addEventListener('touchcancel',start,{passive:true});
