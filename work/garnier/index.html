@@ -872,12 +872,12 @@ window.setInterval(() => {
     function revealArrows() {
       queued = false;
       const trigger = window.innerHeight * .68;
-      const ready = connectors.filter(stage =>
-        !stage.classList.contains('arrow-visible') &&
+      // Read positions together, then update both reveal and reverse states.
+      const visibility = connectors.map(stage =>
         stage.getBoundingClientRect().bottom <= trigger
       );
-      ready.forEach((stage, index) => {
-        window.setTimeout(() => stage.classList.add('arrow-visible'), index * 140);
+      connectors.forEach((stage, index) => {
+        stage.classList.toggle('arrow-visible', visibility[index]);
       });
     }
     function scheduleArrows() {
