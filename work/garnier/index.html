@@ -590,22 +590,29 @@
   #main .internship-nav { justify-content: center; }
 }
 
-/* Downward arrows connect the six studio production stages. */
+/* Connected pill cards show the six studio production stages. */
 .k-glow-studio-copy ul {
-  gap: 10px;
+  gap: 24px;
 }
 .k-glow-studio-copy li {
-  --arrow-tip: 12px;
-  padding: .45em .6em calc(.45em + var(--arrow-tip));
+  position: relative;
+  padding: .6em .9em;
   text-align: center;
-  clip-path: polygon(
-    0 0, 100% 0,
-    100% calc(100% - var(--arrow-tip)),
-    57% calc(100% - var(--arrow-tip)),
-    50% 100%,
-    43% calc(100% - var(--arrow-tip)),
-    0 calc(100% - var(--arrow-tip))
-  );
+  border-radius: 999px;
+  clip-path: none;
+  overflow: visible;
+}
+.k-glow-studio-copy li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 26px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: #ffa9c8;
+  clip-path: polygon(32% 0, 68% 0, 68% 40%, 100% 40%, 50% 100%, 0 40%, 32% 40%);
+  pointer-events: none;
 }
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
