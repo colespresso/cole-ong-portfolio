@@ -616,18 +616,18 @@
 }
 
 /* Grow the connecting arrows as the viewer scrolls through the stages. */
-.k-glow-studio-copy ul.scroll-arrows li:not(:first-child):not(:last-child)::after {
+.k-glow-studio-copy ul.scroll-arrows li:not(:last-child)::after {
   opacity: 0;
   transform: translateX(-50%) scaleY(0);
   transform-origin: top center;
   transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
 }
-.k-glow-studio-copy ul.scroll-arrows li.arrow-visible:not(:first-child):not(:last-child)::after {
+.k-glow-studio-copy ul.scroll-arrows li.arrow-visible:not(:last-child)::after {
   opacity: 1;
   transform: translateX(-50%) scaleY(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k-glow-studio-copy ul.scroll-arrows li:not(:first-child):not(:last-child)::after {
+  .k-glow-studio-copy ul.scroll-arrows li:not(:last-child)::after {
     opacity: 1;
     transform: translateX(-50%);
     transition: none;
@@ -866,7 +866,7 @@ window.setInterval(() => {
 {
   const stages = document.querySelector('.k-glow-studio-copy ul');
   if (stages) {
-    const connectors = [...stages.children].slice(1, -1);
+    const connectors = [...stages.children].slice(0, -1);
     stages.classList.add('scroll-arrows');
     let queued = false;
     function revealArrows() {
