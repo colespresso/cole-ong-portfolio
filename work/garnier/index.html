@@ -614,6 +614,25 @@
   clip-path: polygon(32% 0, 68% 0, 68% 40%, 100% 40%, 50% 100%, 0 40%, 32% 40%);
   pointer-events: none;
 }
+
+/* Grow the connecting arrows as the viewer scrolls through the stages. */
+.k-glow-studio-copy ul.scroll-arrows li:not(:first-child):not(:last-child)::after {
+  opacity: 0;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+.k-glow-studio-copy ul.scroll-arrows li.arrow-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-glow-studio-copy ul.scroll-arrows li:not(:last-child)::after {
+    opacity: 1;
+    transform: translateX(-50%);
+    transition: none;
+  }
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
@@ -839,6 +858,39 @@ window.setInterval(() => {
     revealCutdown();
   } else {
     cutdown.addEventListener('playing', revealCutdown, { once: true });
+  }
+}
+</script>
+
+<script>
+{
+  const stages = document.querySelector('.k-glow-studio-copy ul');
+  if (stages) {
+    const connectors = [...stages.children].slice(1, -1);
+    stages.classList.add('scroll-arrows');
+    let queued = false;
+    function revealArrows() {
+      queued = false;
+      const trigger = window.innerHeight * .68;
+      const ready = connectors.filter(stage =>
+        !stage.classList.contains('arrow-visible') &&
+        stage.getBoundingClientRect().bottom <= trigger
+      );
+      ready.forEach((stage, index) => {
+        window.setTimeout(() => stage.classList.add('arrow-visible'), index * 140);
+      });
+    }
+    function scheduleArrows() {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(revealArrows);
+      }
+    }
+    window.addEventListener('scroll', scheduleArrows, { passive: true });
+    window.addEventListener('resize', scheduleArrows);
+    window.addEventListener('load', scheduleArrows, { once: true });
+    document.fonts.ready.then(scheduleArrows);
+    scheduleArrows();
   }
 }
 </script>
