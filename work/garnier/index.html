@@ -622,12 +622,12 @@
   transform-origin: top center;
   transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
 }
-.k-glow-studio-copy ul.scroll-arrows li.arrow-visible::after {
+.k-glow-studio-copy ul.scroll-arrows li.arrow-visible:not(:first-child):not(:last-child)::after {
   opacity: 1;
   transform: translateX(-50%) scaleY(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .k-glow-studio-copy ul.scroll-arrows li:not(:last-child)::after {
+  .k-glow-studio-copy ul.scroll-arrows li:not(:first-child):not(:last-child)::after {
     opacity: 1;
     transform: translateX(-50%);
     transition: none;
