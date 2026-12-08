@@ -589,6 +589,24 @@
 @media (max-width: 760px) {
   #main .internship-nav { justify-content: center; }
 }
+
+/* Downward arrows connect the six studio production stages. */
+.k-glow-studio-copy ul {
+  gap: 10px;
+}
+.k-glow-studio-copy li {
+  --arrow-tip: 12px;
+  padding: .45em .6em calc(.45em + var(--arrow-tip));
+  text-align: center;
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - var(--arrow-tip)),
+    57% calc(100% - var(--arrow-tip)),
+    50% 100%,
+    43% calc(100% - var(--arrow-tip)),
+    0 calc(100% - var(--arrow-tip))
+  );
+}
 </style>
 <link rel="preload" as="image" href="k-glow-poster.webp" fetchpriority="high">
 </head>
