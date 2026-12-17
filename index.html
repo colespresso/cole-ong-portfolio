@@ -80,6 +80,35 @@
   .landing-page #about-title .about-title-line { display: block; white-space: nowrap; }
 }
 </style>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  @supports (width: 1cqw) {
+    .hero-portrait { container-type: inline-size; --radius: 40cqw; }
+    .hero-portrait img { z-index: 2; pointer-events: none; }
+    .hero-portrait .chrome-star {
+      inset: 48% auto auto 50%;
+      translate: -50% -50%;
+      rotate: none;
+      animation: cole-orbit 36s linear calc(-4s * var(--slot)) infinite,
+                 cole-depth 36s steps(1) calc(-4s * var(--slot)) infinite;
+    }
+    @media (max-width: 800px) {
+      .hero-portrait { --radius: 35.5cqw; }
+      .hero-portrait .chrome-logo-transitions { font-size: min(11px, 3.7cqw); }
+      .hero-portrait .chrome-logo-vaseline { font-size: min(13px, 4.6cqw); }
+    }
+  }
+}
+@keyframes cole-orbit {
+  from { transform: rotate(0turn) translateX(var(--radius)) rotate(0turn) rotate(var(--tilt)); }
+  to { transform: rotate(1turn) translateX(var(--radius)) rotate(-1turn) rotate(var(--tilt)); }
+}
+/* Pass behind the head and in front of the jacket. */
+@keyframes cole-depth {
+  0%, 100% { z-index: 3; }
+  50% { z-index: 1; }
+}
+</style>
 </head>
 <body class="landing-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -96,14 +125,14 @@ Today, I tell them through brands.</span></p>
 <a class="button solid" href="#work">Explore my chapters</a>
 </div>
 <div class="hero-art hero-portrait">
-<span class="chrome-star" aria-hidden="true" style="--x:28%;--y:1%;--size:4.7%;--tilt:-9deg;--delay:-3.1s"></span>
-<span class="chrome-star" aria-hidden="true" style="--x:10%;--y:36%;--size:8%;--tilt:16deg;--delay:-2.2s"></span>
-<span class="chrome-star" aria-hidden="true" style="--x:3%;--y:69%;--size:10.5%;--tilt:-12deg;--delay:-1.2s"></span>
-<span class="chrome-star" aria-hidden="true" style="--x:67%;--y:35%;--size:8.8%;--tilt:12deg;--delay:-0.8s"></span>
-<span class="chrome-star" aria-hidden="true" style="--x:92%;--y:26%;--size:4.8%;--tilt:-14deg;--delay:-3.8s"></span>
-<span class="chrome-star" aria-hidden="true" style="--x:87%;--y:75%;--size:7.2%;--tilt:-10deg;--delay:-1.8s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:6;--x:28%;--y:1%;--size:4.7%;--tilt:-9deg;--delay:-3.1s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:4;--x:10%;--y:36%;--size:8%;--tilt:16deg;--delay:-2.2s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:2;--x:3%;--y:69%;--size:10.5%;--tilt:-12deg;--delay:-1.2s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:8;--x:67%;--y:35%;--size:8.8%;--tilt:12deg;--delay:-0.8s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:7;--x:92%;--y:26%;--size:4.8%;--tilt:-14deg;--delay:-3.8s"></span>
+<span class="chrome-star" aria-hidden="true" style="--slot:1;--x:87%;--y:75%;--size:7.2%;--tilt:-10deg;--delay:-1.8s"></span>
 <img src="cole-tan-jacket.png" alt="Cole Ong in a tan jacket, looking to the right" fetchpriority="high">
-<span class="chrome-star chrome-logo chrome-logo-vaseline" role="img" aria-label="Vaseline" style="--x:5%;--y:12%;--size:4.7vw;--tilt:-19deg;--delay:-0.5s"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="58 89 580 396" width="580" height="396" aria-hidden="true" focusable="false">
+<span class="chrome-star chrome-logo chrome-logo-vaseline" role="img" aria-label="Vaseline" style="--slot:5;--x:5%;--y:12%;--size:4.7vw;--tilt:-10deg;--delay:-0.5s"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="58 89 580 396" width="580" height="396" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="vaseline-rim" gradientUnits="userSpaceOnUse" x1="95" y1="205" x2="610" y2="335">
       <stop stop-color="#667386"/><stop offset=".16" stop-color="#fafcff"/><stop offset=".32" stop-color="#8794a5"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".76" stop-color="#667384"/><stop offset=".92" stop-color="#f9fcff"/><stop offset="1" stop-color="#929eaf"/>
@@ -133,7 +162,7 @@ Today, I tell them through brands.</span></p>
   </g>
   <g fill="none" stroke="#657285" stroke-width="1.8"><circle cx="583" cy="317" r="6.7"/><path d="M581 321 V313 H583 Q587 313 585 317 L581 317 M583 317 L586 321"/></g>
 </svg></span></span>
-<span class="chrome-star chrome-logo chrome-logo-garnier" role="img" aria-label="Garnier" style="--x:79%;--y:8%;--size:5.2vw;--tilt:0deg;--delay:-3.4s"><span aria-hidden="true"><svg class="garnier-emblem" viewBox="0 0 100 100" focusable="false" style="display:block;width:100%;height:100%">
+<span class="chrome-star chrome-logo chrome-logo-garnier" role="img" aria-label="Garnier" style="--slot:0;--x:79%;--y:8%;--size:5.2vw;--tilt:0deg;--delay:-3.4s"><span aria-hidden="true"><svg class="garnier-emblem" viewBox="0 0 100 100" focusable="false" style="display:block;width:100%;height:100%">
 <defs>
   <clipPath id="garnier-disc-clip"><circle cx="50" cy="50" r="50"/></clipPath>
 </defs>
@@ -145,7 +174,7 @@ Today, I tell them through brands.</span></p>
 <!-- Geometric G: open upper-right terminal, even ring, horizontal crossbar. -->
 <path fill="#21352d" d="M80 37 H68 C64 30 58 27 50 27 C37 27 27 37 27 50 C27 63 37 74 50 74 C62 74 70 66 73 55 H37 V46 H83 V50 C83 70 69 84 50 84 C30 84 16 69 16 50 C16 31 31 17 50 17 C64 17 75 25 80 37 Z"/>
 </svg></span></span>
-<span class="chrome-star chrome-logo chrome-logo-transitions" role="img" aria-label="Transitions" style="--x:82%;--y:53%;--size:4.2vw;--tilt:-19deg;--delay:-2.8s"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="238 506 1572 442" width="1572" height="442" focusable="false">
+<span class="chrome-star chrome-logo chrome-logo-transitions" role="img" aria-label="Transitions" style="--slot:3;--x:82%;--y:53%;--size:4.2vw;--tilt:-12deg;--delay:-2.8s"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="238 506 1572 442" width="1572" height="442" focusable="false">
   <defs>
     <linearGradient id="transitions-silver" gradientUnits="userSpaceOnUse" x1="0" y1="575" x2="0" y2="814">
       <stop stop-color="#d3dbe5"/><stop offset=".33" stop-color="#fafcff"/><stop offset=".57" stop-color="#ffffff"/><stop offset=".62" stop-color="#adb8c6"/><stop offset=".92" stop-color="#e1e7ef"/><stop offset="1" stop-color="#bec8d5"/>
